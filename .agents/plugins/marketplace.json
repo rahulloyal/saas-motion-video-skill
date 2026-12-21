@@ -1,0 +1,20 @@
+{
+  "name": "cloud-video-editing-skill",
+  "interface": {
+    "displayName": "saas-motion-video"
+  },
+  "plugins": [
+    {
+      "name": "saas-motion-video",
+      "source": {
+        "source": "url",
+        "url": "https://github.com/rahulloyal/Cloud-Video-Editing-Skill.git"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "NONE"
+      },
+      "category": "Productivity"
+    }
+  ]
+}

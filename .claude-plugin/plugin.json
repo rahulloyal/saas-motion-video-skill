@@ -1,0 +1,22 @@
+{
+  "name": "saas-motion-video",
+  "version": "1.0.0",
+  "description": "Senior-designer SaaS motion-graphics skill for Remotion: Apple-style 60fps animations, real 3D device mockups, curated Apple 3D emojis, multi-stop mesh gradients, controlled optical shake/blur, ElevenLabs-grade Hindi & English VO EQ, beat-drop syncing, and strict anti-AI-slop rules.",
+  "author": {
+    "name": "Rahul Loyal"
+  },
+  "homepage": "https://github.com/rahulloyal/Cloud-Video-Editing-Skill",
+  "repository": "https://github.com/rahulloyal/Cloud-Video-Editing-Skill",
+  "license": "MIT",
+  "keywords": [
+    "video-editing",
+    "saas-video",
+    "motion-graphics",
+    "remotion",
+    "apple-style",
+    "reels",
+    "elevenlabs",
+    "sound-design",
+    "3d-mockups"
+  ]
+}

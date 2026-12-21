@@ -1,0 +1,40 @@
+{
+  "name": "saas-motion-video",
+  "version": "1.0.0",
+  "description": "Senior-designer SaaS motion-graphics video skill for Remotion: Apple-style smooth animations, real 3D device mockups, multi-stop mesh gradients, controlled optical physics, ElevenLabs-grade Hindi & English VO EQ, beat-drop syncing, and strict anti-AI-slop rules.",
+  "author": {
+    "name": "Rahul Loyal"
+  },
+  "homepage": "https://github.com/rahulloyal/Cloud-Video-Editing-Skill",
+  "repository": "https://github.com/rahulloyal/Cloud-Video-Editing-Skill",
+  "license": "MIT",
+  "keywords": [
+    "video-editing",
+    "saas-video",
+    "motion-graphics",
+    "remotion",
+    "apple-style",
+    "reels",
+    "elevenlabs",
+    "sound-design"
+  ],
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "saas-motion-video",
+    "shortDescription": "Build Apple-style SaaS promo videos & Reels in Remotion with pro sound, 3D mockups, and zero AI look.",
+    "longDescription": "Turns product screenshots, recordings, and scripts (Hindi, Hinglish, or English) into crisp 60fps SaaS motion-graphics videos and Reels using Remotion, real 3D beveled mockups, atmospheric mesh gradients, studio-EQ'd voiceover pacing, beat-matched music ducking, and curated UI SFX.",
+    "developerName": "Rahul Loyal",
+    "category": "Productivity",
+    "capabilities": [
+      "Interactive",
+      "Write"
+    ],
+    "websiteURL": "https://github.com/rahulloyal/Cloud-Video-Editing-Skill",
+    "defaultPrompt": [
+      "Use saas-motion-video to build a 45s 9:16 Hindi Reels ad for my app using screenshots in ./screens",
+      "Write a point-to-point ElevenLabs Hindi voiceover script and plan a 60fps Apple-style launch video",
+      "Scaffold a Remotion SaaS motion graphics video with beat-drop synced scenes and real 3D device mockups"
+    ],
+    "brandColor": "#0D9488"
+  }
+}
