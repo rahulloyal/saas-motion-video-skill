@@ -20,13 +20,13 @@ Give **Claude Code**, **OpenAI Codex**, **GitHub Copilot**, **Cursor**, or **Ant
 ## Demo Video (Rendered at 1080p 60fps)
 
 <p align="center">
-  <a href="https://github.com/rahulloyal/saas-motion-video-skill/blob/main/docs/demo/Folio_Light_Promo_16x9.mp4">
-    <img src="./docs/demo/demo_preview.gif" alt="60fps Apple-style SaaS promo video demo rendered with saas-motion-video Remotion skill" width="100%" />
+  <a href="https://github.com/rahulloyal/saas-motion-video-skill/blob/main/docs/demo/adobe-express-launch-16x9.mp4">
+    <img src="./docs/demo/demo_preview.gif" alt="Adobe Express 60fps launch promo video demo rendered with saas-motion-video Remotion skill" width="100%" />
   </a>
 </p>
 
 <p align="center">
-  <strong><a href="./docs/demo/Folio_Light_Promo_16x9.mp4">Watch Full 1080p 60fps Demo With Audio (Folio_Light_Promo_16x9.mp4)</a></strong>
+  <strong><a href="./docs/demo/adobe-express-launch-16x9.mp4">Watch Full 1080p 60fps Demo With Audio (adobe-express-launch-16x9.mp4)</a></strong>
 </p>
 
 ---
