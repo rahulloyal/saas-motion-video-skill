@@ -59,8 +59,8 @@ Copy `skills/saas-motion-video/` into `.agents/skills/saas-motion-video/` (works
 | :--- | :--- | :--- |
 | **Canonical Skill** | [SKILL.md](./skills/saas-motion-video/SKILL.md) | 7-stage progressive workflow & pre-flight checklist |
 | **Playbooks (`references/`)** | [brand-research.md](./skills/saas-motion-video/references/brand-research.md), [script-playbook.md](./skills/saas-motion-video/references/script-playbook.md), [design-system.md](./skills/saas-motion-video/references/design-system.md), [motion-physics.md](./skills/saas-motion-video/references/motion-physics.md), [audio-mastering.md](./skills/saas-motion-video/references/audio-mastering.md) | Blueprinting, copywriting, palette/font discipline, FX limits & EQ curves |
-| **Automation (`scripts/`)** | `scrape_brand_assets.py`, `generate_free_vo.py`, `prepare_audio.py`, `fetch_apple_emojis.py`, `scaffold_video.py` | Zero-cost web scraping, neural TTS/EQ, RMS beat scanning & Remotion scaffolding |
-| **60fps TSX Kit (`templates/`)** | `OpticalCamera.tsx`, `StageGradients.tsx`, `DeviceMockups3D.tsx`, `MotionPrimitives.tsx`, `TransitionFX.tsx`, `KineticTypography.tsx`, `InteractiveUI.tsx`, `Sfx.tsx` | Production-tested Remotion React/TypeScript components |
+| **Automation (`scripts/`)** | `scrape_brand_assets.py`, `fetch_audio_assets.py`, `generate_elevenlabs_vo.py`, `generate_free_vo.py`, `prepare_audio.py`, `fetch_apple_emojis.py`, `scaffold_video.py` | Web brand scraping, Mixkit/LotsOfSounds/Pixabay audio discovery, ElevenLabs & draft VO, RMS groove scanning & scaffolding |
+| **60fps TSX Kit (`templates/`)** | `OpticalCamera.tsx`, `StageGradients.tsx`, `DeviceMockups3D.tsx`, `MotionPrimitives.tsx`, `TransitionFX.tsx`, `KineticTypography.tsx`, `InteractiveUI.tsx`, `ReferencePatterns.tsx`, `Sfx.tsx` | Production-tested Remotion React/TypeScript components (`TiltedSheet3D`, `InlinePillHeadline`, `FocusBracketReveal`, `RadialShockwaveReveal`, `OrbitalAppWheel`, `RollingDialCounter`) |
 | **Audio Pack (`assets/sfx/`)** | `27` curated `.wav` / `.mp3` files | UI clicks, pops, whooshes, swooshes, whips, glitch cuts, swells & bass drops |
 
 ---

@@ -1,70 +1,65 @@
 ---
 name: saas-motion-video
 description: >-
-  Create studio-grade 60fps Apple-style and Framer-Motion SaaS promo videos and Instagram Reels (9:16 or 16:9) in Remotion. Automates web brand scraping (real logos, CSS palettes, media), full pre-production video blueprinting, authentic interactive product UI sequences (live prompt typing, thinking shimmer, streamed outputs, node pipelines, 3D beveled mockups), selective Apple 3D emojis, varied big/small kinetic typography, zoom/whip/mask/glitch/blur FX, free ElevenLabs-grade Hindi & English VO mastering, beat-synced music ducking, and 27 curated SFX. Use whenever the user asks to script, plan, design, edit, or render a SaaS promo video, product launch video, ad reel, or motion-graphics explainer.
+  Create studio-grade 60fps Apple-style and Framer-Motion SaaS promo videos and Instagram Reels (9:16 or 16:9) in Remotion. Automates web brand scraping (real logos, CSS palettes, media), pre-production video blueprinting, smart mockup restraint (tilted UI sheets, inline pill typography, focus brackets, shockwaves, orbital wheels, interactive AI/workflow sequences), ElevenLabs-quality voiceovers (API, formatted web export, or prosody fallback), dynamic Mixkit/LotsOfSounds/Pixabay music & SFX discovery aligned to groove starts, and 27+ bundled SFX. Use whenever the user asks to script, plan, design, edit, or render a SaaS promo video, product launch video, ad reel, or motion-graphics explainer.
 license: MIT
 compatibility: Works with Claude Code, Codex, Copilot, Cursor, Antigravity, and Agent Skills hosts; requires Node.js, Python 3.8+, and ffmpeg/ffprobe for rendering and audio prep.
 metadata:
-  version: "1.1.0"
+  version: "1.2.0"
   author: Rahul Loyal
 ---
 
 # SaaS Motion-Graphics Video Skill
 
-Produce human-directed, senior-designer SaaS videos and Reels (`60fps`) that feel authentically crafted for the exact brand—never generic or "AI-generated."
+Produce studio-grade SaaS videos and Reels (`60fps`) modeled on top commercial product films—fast, tactile, morphing smoothly between typography and real product UI without feeling templated or "AI-generated."
 
 Resolve `SKILL_DIR` as the directory containing this `SKILL.md`. Reference sibling files using `${SKILL_DIR}/references/...`, `${SKILL_DIR}/scripts/...`, `${SKILL_DIR}/templates/...`, and `${SKILL_DIR}/assets/sfx/...`.
 
 ## 1. Pre-Flight Brief (Confirm Before Building)
 
-Collect or verify these 5 inputs first—never guess unpromoted platforms or invent fake logos/features:
-1. **Format & Length:** `9:16` (`1080×1920`, `60fps`, `35–55s` Reels/Ads) or `16:9` (`1920×1080`, `60fps`).
+Verify these 5 inputs first—never guess unpromoted platforms or invent fake product logos:
+1. **Format & Length:** `9:16` (`1080×1920`, `60fps`, `35–55s` Reels/Ads) or `16:9` (`1920×1080`, `60fps`, `15–60s` Launch/Explainer).
 2. **Product URL & Real Assets:** Official website URL for live scraping + any local app screenshots, screen recordings, and icons.
-3. **Target Platforms Only:** Explicitly verify which platforms to promote (e.g., Android & Windows only — omit unrequested platforms completely).
-4. **Script & Voiceover Mode:** **Hindi**, **Hinglish**, or **English**. Support both user-supplied ElevenLabs audio (or outputting an ElevenLabs-ready script first) AND free built-in studio neural VO (`generate_free_vo.py`).
-5. **Mood & Pacing:** Light atmospheric mesh vs. restrained obsidian dark (always derived from the scraped brand palette), plus script-matched music tempo/energy.
+3. **Target Platforms Only:** Explicitly verify promoted platforms (omit unrequested ones completely).
+4. **Voiceover Mode (ElevenLabs Priority):** Hindi, Hinglish, or English. Prefer ElevenLabs (`ELEVENLABS_API_KEY` or formatted `elevenlabs_ready_script.txt` for free-tier web generation + `prepare_audio.py`) over basic local TTS whenever commercial quality is desired.
+5. **Sonic Mood & Theme Rhythm:** Energetic bass/funk/tech, cinematic, or calm minimal—matched cleanly to the script and scraped brand palette.
 
 ## 2. Progressive 7-Stage Production Workflow
 
 Load each guide only when reaching its stage:
 
-### Stage 0 — Web Brand Scraping & Pre-Production Blueprint (Mandatory First Step)
+### Stage 0 — Web Brand Scraping & Pre-Production Blueprint (Mandatory)
 - Read `${SKILL_DIR}/references/brand-research.md`.
-- If a product URL/slug is available, run `${SKILL_DIR}/scripts/scrape_brand_assets.py --url <url> --slug <slug> --out public/brand_assets` to pull **real official logos (SVG/PNG), exact CSS/brand hex colors, detected fonts, and OG/product media** directly from the web—never hand-draw crude fake brand marks or pick unrelated colors.
-- Write out the full **Pre-Production Video Blueprint** before writing TSX code:
-  1. Scene-by-scene flow (`Hook -> Reveal -> 3–4 Product Demos -> Platform CTA`)
-  2. Locked brand color palette (`base`, `surface`, `primary`, `secondary`, `ink`, `muted`)
-  3. Font pairing (max `2` fonts) and dynamic big/small typography hierarchy
-  4. Exact components, authentic product UI flows (e.g. prompt typing -> thinking shimmer -> live generation for AI apps), FX, and SFX per scene.
+- Run `${SKILL_DIR}/scripts/scrape_brand_assets.py --url <url> --slug <slug> --out public/brand_assets` to pull **official logos, CSS hex colors, fonts, and OG media**—never draw crude fake logos or invent random palettes.
+- Write out the complete **Pre-Production Video Blueprint** before coding TSX:
+  - Micro-scene sequence (`1.2s–2.8s` per visual beat)
+  - Locked brand palette & stage mood shifts (`cleanBokeh`, `cobaltStripes`, `horizonBlue`, `violetVignette`, `obsidian`, etc.)
+  - Font pairing (max `2`) and dynamic big/small size hierarchy
+  - **Mockup Restraint Check:** Hardware frames (`BevelPhone3D`, `BevelLaptop3D`) strictly in `<= 25–35%` of scenes; prefer full-canvas kinetic type, `InlinePillHeadline`, `TiltedSheet3D` macro zooms, `FocusBracketReveal`, and `InteractiveUI` flows.
 
-### Stage A — Point-to-Point Script & Beat Pacing
+### Stage A — Conversational Paused Scriptwriting
 - Read `${SKILL_DIR}/references/script-playbook.md`.
-- Write crisp, concrete lines (`<= 12 words` per beat, zero over-explanation, zero filler, zero AI buzzwords).
-- Leave `0.35s–0.60s` breathing pauses between phrases so FX, whooshes, and beat drops land cleanly.
+- Keep lines punchy (`2–8 words` per phrase, zero over-explanation, zero AI buzzwords) with intentional `0.35s–0.60s` breath gaps between scenes.
 
-### Stage B — Senior Visual Design System
+### Stage B — Senior Design & Restraint Rules
 - Read `${SKILL_DIR}/references/design-system.md`.
-- Enforce **max 2 fonts** and **1 primary + 1 secondary brand accent** on refined multi-stop gradients or softly feathered obsidian key-lights.
-- Zero AI slop: no `"AI-Powered"` / `"Smart"` badges, no neon cyberpunk glows, no squished logos, no unnecessary card containers around headlines.
-- Use **Apple 3D emojis** selectively (`<= 2` per emotional beat) and **real 3D beveled mockups** (`BevelPhone3D`, `BevelLaptop3D`) with authentic UI interactions.
+- Zero `"AI-Powered"` tags, zero unnecessary card boxes around titles, crisp contrast, selective Apple 3D emojis (`<= 2` per emotional beat only when fitting).
 
-### Stage C — Free ElevenLabs-Grade Audio & Beat Sync
+### Stage C — ElevenLabs Voiceover, Music Scraping & Beat-Sync
 - Read `${SKILL_DIR}/references/audio-mastering.md`.
-- **Voiceover (Two Zero-Cost Paths):**
-  - *ElevenLabs Free Tier / User Audio:* Format paused script -> split & EQ via `${SKILL_DIR}/scripts/prepare_audio.py --vo <file> --music <music>`.
-  - *Autonomous Free Studio VO:* Generate Hindi, Hinglish, or English broadcast-EQ'd phrases via `${SKILL_DIR}/scripts/generate_free_vo.py --script script.json --preset <en_male|en_female|hi_male|hi_female>`.
-- **Music & SFX:** Sync Scene 1 -> Scene 2 reveal directly to the scanned `first_drop_s` RMS peak, duck music smoothly (`0.11` during speech, `0.34–0.42` in gaps/drops), and layer whoosh/swoosh/whip/glitch/impact/click SFX from `${SKILL_DIR}/assets/sfx/`.
+- **Voiceover:** Run `${SKILL_DIR}/scripts/generate_elevenlabs_vo.py --script script.json` (uses `ELEVENLABS_API_KEY` if set, or exports `elevenlabs_ready_script.txt` for free web generation -> split/EQ via `prepare_audio.py`). Use `generate_free_vo.py` (with per-phrase `rate`/`pitch` modulation) only for quick offline drafts.
+- **Music & SFX Discovery:** Run `${SKILL_DIR}/scripts/fetch_audio_assets.py --mood <energetic|tech|cinematic|hiphop|ambient> --sfx whoosh click glitch --out public/audio_fetched` to pull royalty-free Mixkit/LotsOfSounds audio + get Pixabay browser search URLs, then set `<Audio startFrom={...} />` from `recommended_start_s` so energetic groove hits right at `00:00`!
 
 ### Stage D — Scaffold Framer-Grade Templates & Assets
-- Run `${SKILL_DIR}/scripts/scaffold_video.py --target <remotion-project-dir>` to copy all `8` TSX modules (`OpticalCamera.tsx`, `StageGradients.tsx`, `DeviceMockups3D.tsx`, `MotionPrimitives.tsx`, `TransitionFX.tsx`, `KineticTypography.tsx`, `InteractiveUI.tsx`, `Sfx.tsx`) and `27` curated SFX files into the target workspace.
-- Run `${SKILL_DIR}/scripts/fetch_apple_emojis.py` only for needed Apple 3D emojis.
+- Run `${SKILL_DIR}/scripts/scaffold_video.py --target <remotion-project-dir>` to copy all `9` TSX modules (`OpticalCamera.tsx`, `StageGradients.tsx`, `DeviceMockups3D.tsx`, `MotionPrimitives.tsx`, `TransitionFX.tsx`, `KineticTypography.tsx`, `InteractiveUI.tsx`, `ReferencePatterns.tsx`, `Sfx.tsx`) and `27` curated SFX files.
+- Run `${SKILL_DIR}/scripts/fetch_apple_emojis.py` selectively if needed.
 
-### Stage E — Choreography, FX Variety & Interactive UI Build
+### Stage E — Morphing Choreography & Micro-SFX Layering
 - Read `${SKILL_DIR}/references/motion-physics.md`.
-- Go far beyond shake alone: combine **`ZoomWhipTransition`**, **`MaskSlideReveal`**, **`RadialIrisWipe`**, **`SubtleGlitchSlice`**, **`AmbientBeamSweep`**, **`WordByWordPop`**, **`EditorialScaleLockup`**, **`StreamingPromptBar`**, **`ThinkingShimmer`**, **`StreamedResponseCard`**, and **`BezierWire`** pipelines.
-- Vary typography scale (`30px` kicker -> `120px` hero numeral -> `38px` subline) with smooth `blur-in` reveals.
+- Combine `InlinePillHeadline`, `TiltedSheet3D` macro zooms, `FocusBracketReveal`, `RadialShockwaveReveal`, `RollingDialCounter`, `OrbitalAppWheel`, `ZoomWhipTransition`, `MaskSlideReveal`, `SubtleGlitchSlice`, `StreamingPromptBar`, `ThinkingShimmer`, and `StreamedResponseCard`.
+- Layer tactile micro-SFX on clicks, pops, toggles, whips, glitches, and drops.
 
 ### Stage F — Mandatory Visual QA & Verified Render
 1. Run `npm run typecheck` (`tsc --noEmit`) — zero errors allowed.
-2. Render **5–6 keyframe stills** across every scene (`npx remotion still <CompId> out/check_<f>.png --frame=<f>`) and inspect every still visually for clipping, alignment, logo proportions, and legibility.
+2. Render **5–6 keyframe stills** across scenes and inspect every still visually for alignment, contrast, mockup restraint, and crisp typography.
 3. Render final `60fps` `h264` MP4 (`--crf=17 --audio-bitrate=192k`), verify streams/duration with `ffprobe`, and inspect playback end-to-end before delivering.

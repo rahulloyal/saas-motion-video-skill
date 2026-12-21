@@ -1,36 +1,36 @@
-# Audio Mastering, Free ElevenLabs-Grade VO & Beat-Sync Guide
+# Audio Mastering, ElevenLabs Voiceover & Dynamic Music Discovery
 
-Sound defines half the perceived polish of a SaaS video. Match the sonic mood to the product and script, keep speech razor-clear, and let beats breathe.
+Great motion graphics collapse if voiceovers sound robotic or background tracks start slow and muddy.
 
-## 1. Zero-Cost Professional Voiceover Options
+## 1. Professional Voiceover Workflow (Always ElevenLabs-Grade)
 
-### Track A — ElevenLabs Free Tier + Studio Split/EQ (Top Naturalness)
-1. Format the paused script using `references/script-playbook.md` (short sentences, intentional commas/periods, subtle cue tags where helpful).
-2. Generate the MP3 in ElevenLabs (Hindi, Hinglish, or English).
-3. Run `${SKILL_DIR}/scripts/prepare_audio.py --vo <elevenlabs.mp3> --music <track.mp3>` to slice phrases by silence and apply studio broadcast EQ.
+### Primary Path — Real ElevenLabs (`generate_elevenlabs_vo.py`)
+1. Write ultra-tight **2–6 word conversational beats** with explicit natural breath pauses (`"Every morning... the same question."` -> `"46 of them."` -> `"Meet Officely."`).
+2. Run `python ${SKILL_DIR}/scripts/generate_elevenlabs_vo.py --script script.json --preset <rachel_en_female|adam_en_male|josh_en_male|bella_en_female>`:
+   - **If `ELEVENLABS_API_KEY` is set:** Calls ElevenLabs `eleven_multilingual_v2` directly with commercial pacing (`stability: 0.42`, `similarity_boost: 0.78`, `style: 0.35`) and applies studio EQ.
+   - **If no API key is set:** Exports `elevenlabs_ready_script.txt` with breath markers (`...`) so the user can generate once for free at `elevenlabs.io` and run `prepare_audio.py --vo <file.mp3>` to slice phrases by silence and apply broadcast EQ.
 
-### Track B — Free Built-In Neural Studio VO (`generate_free_vo.py`)
-When working completely autonomously at zero cost:
-1. Create a `script.json` array (`[{"id": "01_hook", "text": "..."}]`).
-2. Run `python ${SKILL_DIR}/scripts/generate_free_vo.py --script script.json --preset <en_male|en_female|hi_male|hi_female> --out public/vo_segments`.
-3. Automatically trims dead air and applies studio warmth (`180Hz`), vocal presence (`3.2kHz`), air (`8.8kHz`), compression, and limiting so the voice cuts cleanly through energetic music.
+### Draft Fallback Only — Modulated Neural TTS (`generate_free_vo.py`)
+Only use `generate_free_vo.py` for offline previews or when the user explicitly requests zero-account local generation. Modulate per-segment `rate` and `pitch` inside `script.json` (`"rate": "+2%", "pitch": "+1Hz"` on hooks; `"+5%", "+2Hz"` on reveals) so sentences keep human inflection.
 
-## 2. Music Selection & Beat-Drop Syncing
+## 2. Dynamic Music Discovery & Groove-Immediate Sync (`fetch_audio_assets.py`)
 
-Match music energy directly to the product & script:
-- **High-Energy Reels / Ads:** Punchy bass / phonk-tech / crisp synth (`115–135 BPM`).
-- **Developer / AI Workspace:** Focused driving electronic pulse (`100–118 BPM`).
-- **Calm / Reading / Minimalist:** Warm sub-bass plucks (`85–105 BPM`).
+**Never use sleepy 5-second pad intros.**
+1. Run `python ${SKILL_DIR}/scripts/fetch_audio_assets.py --mood <energetic|tech|cinematic|hiphop|ambient|corporate> --sfx whoosh click glitch --out public/audio_fetched`:
+   - Automatically downloads royalty-free tracks + SFX from **Mixkit** and **LotsOfSounds CC0 API** AND outputs **Pixabay search URLs** for interactive browser selection when custom Pixabay tracks are desired.
+   - Runs an RMS energy scan on every music file and outputs `recommended_start_s` + `first_drop_s`.
+2. **Start Directly on the Groove:** Set `<Audio startFrom={Math.round(recommended_start_s * fps)} />` (or align `first_drop_s` directly with the Scene 1 -> Reveal shockwave transition) so beat energy hits right from `00:00`!
+3. **Smart Ducking:** `0.13–0.16` under VO speech, `0.32–0.38` in breathing gaps, `0.42–0.46` on drops.
 
-Always scan the music track with `prepare_audio.py --music <file>` to get `first_drop_s`, then offset `<Audio startFrom={...} />` so the drop hits frame-accurately on the Scene 1 -> Scene 2 reveal.
-Duck music to `0.10–0.13` under VO speech, swell to `0.28–0.34` during pauses, and hit `0.40–0.44` on drop windows.
+## 3. Micro-SFX Density (`27` Bundled Files + Fetched SFX)
 
-## 3. Expanded Curated SFX Library (`27` Files in `assets/sfx/`)
+Layer subtle micro-SFX on **every visual beat**—clicks, pops, switches, whips, glitches, and chimes:
 
-| Category | Exact Filenames | Use Case |
+| Visual Action | Recommended SFX (`assets/sfx/`) | Volume |
 | :--- | :--- | :--- |
-| **Whoosh & Whip** | `fast_whoosh.mp3`, `cine_whoosh_fast.mp3`, `cine_whoosh_impact.mp3`, `pixabay_swoosh.mp3`, `whip.wav`, `whoosh.wav`, `whoosh_deep.wav`, `light_whoosh_pop.mp3` | Zoom whips, mask slides, fast scene transitions |
-| **Glitch & Tech Sweep** | `pixabay_glitch_whoosh.mp3`, `laser_sweep.wav` | `SubtleGlitchSlice` cuts, AI/tech reveals |
-| **Drops & Impacts** | `geomorphism_boom.mp3`, `big_impact.mp3`, `impact_drop.wav`, `thump.wav`, `swell.wav` | Bass-drop iris wipes, giant hero numbers |
-| **UI Clicks & Pops** | `ui_pop.mp3`, `hard_pop.mp3`, `pixabay_ui_pop.mp3`, `click_tactile.wav`, `pixabay_ui_click.mp3`, `mouse-click.wav`, `switch.wav`, `switch_pop.wav` | Cursor clicks, prompt sends, toggles, node snaps |
-| **Chimes & Readers** | `chime_luxury.wav`, `pixabay_success_chime.mp3`, `ping.wav`, `page-turn.wav` | Task completion, notifications, book rotations |
+| **Inline pill / badge pop** | `ui_pop.mp3`, `pixabay_ui_pop.mp3`, `hard_pop.mp3` | `0.26–0.34` |
+| **Cursor hover / button click / toggle** | `click_tactile.wav`, `pixabay_ui_click.mp3`, `mouse-click.wav`, `switch.wav`, `switch_pop.wav` | `0.30–0.42` |
+| **Zoom whip / tilted UI sweep** | `whip.wav`, `fast_whoosh.mp3`, `pixabay_swoosh.mp3`, `cine_whoosh_fast.mp3`, `whoosh.wav` | `0.30–0.38` |
+| **Tech / focus bracket glitch cut** | `pixabay_glitch_whoosh.mp3`, `laser_sweep.wav` | `0.32–0.40` |
+| **Radial shockwave / drop reveal** | `geomorphism_boom.mp3`, `impact_drop.wav`, `big_impact.mp3`, `swell.wav` | `0.40–0.50` |
+| **Task completion / confirmation** | `chime_luxury.wav`, `pixabay_success_chime.mp3`, `ping.wav`, `page-turn.wav` | `0.35–0.44` |

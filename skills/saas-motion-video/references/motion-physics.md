@@ -1,34 +1,30 @@
-# Framer-Grade Motion Physics, FX Variety & Choreography Guide
+# Framer-Grade Motion Physics, Morphing & Reference Choreography
 
-Go far beyond simple shake. Combine **optical focus pulls, directional whip zooms, mask wipes, micro-glitch cuts, staggered kinetic typography, and authentic interactive UI motion** (`60fps`).
+Model the tactile continuity of top SaaS launch reels: **micro-scenes (`1.2s–2.8s` per visual beat), morphing UI-in-text transitions, macro camera zooms, and crisp SFX-locked micro-motion**.
 
-## 1. Spring & Easing Curves
+## 1. Spring & Easing Curves (`60fps`)
 
 - **Framer Smooth Settle:** `spring({ fps, config: { damping: 16, stiffness: 195, mass: 0.78 } })`
-- **Tactile Pop / Emoji:** `spring({ fps, config: { damping: 12, stiffness: 215, mass: 0.72 } })`
+- **Tactile Pill / Pop:** `spring({ fps, config: { damping: 13, stiffness: 205, mass: 0.72 } })`
 - **Editorial Mask Clip:** `spring({ fps, config: { damping: 18, stiffness: 190, mass: 0.8 } })`
-- **Camera Drift:** `Easing.bezier(0.25, 0.46, 0.45, 0.94)` (`1.00 -> 1.035` gentle continuous zoom).
+- **Camera Drift:** Continuous `Easing.bezier(0.25, 0.46, 0.45, 0.94)` (`1.00 -> 1.04`).
 
-## 2. FX Toolkit Beyond Shake (`TransitionFX.tsx` + `OpticalCamera.tsx`)
+## 2. Signature Reference Patterns (`ReferencePatterns.tsx` + `TransitionFX.tsx`)
 
-| Effect Component | Best Use Case | Paired SFX |
+| Pattern | Visual Behavior | Paired SFX |
 | :--- | :--- | :--- |
-| **`ZoomWhipTransition`** | Scene entrances & energetic zoom-in / zoom-out cuts | `fast_whoosh.mp3`, `whip.wav`, `cine_whoosh_fast.mp3` |
-| **`RadialIrisWipe`** | Hook -> Product Reveal directly on musical bass drop | `geomorphism_boom.mp3`, `impact_drop.wav` |
-| **`MaskSlideReveal`** | Crisp editorial clip-path entrance for mockups & cards | `pixabay_swoosh.mp3`, `whoosh.wav` |
-| **`SubtleGlitchSlice`** | Short `6–8 frame` digital RGB slice on tech feature cuts | `pixabay_glitch_whoosh.mp3`, `laser_sweep.wav` |
-| **`AmbientBeamSweep`** | Diagonal studio glass sheen across brand cards & phones | `swell.wav` |
-| **`OpticalCamera`** | Controlled impact pulse (`strength: 6–18px`, `blur: 1.5–4.5px`, `chromatic: 2–8px`) | `thump.wav`, `big_impact.mp3` |
+| **`InlinePillHeadline`** | Animated avatar cluster, badge, or button pill pops/morphs straight inside a headline (`"See [avatars] who's in"`) | `ui_pop.mp3`, `pixabay_ui_pop.mp3` |
+| **`TiltedSheet3D`** | Perspective-tilted (`rotateX`, `rotateY`) floating UI sheet with perimeter rim glow + macro row zoom-in (zero laptop/phone bezel clutter) | `fast_whoosh.mp3`, `click_tactile.wav` |
+| **`FocusBracketReveal`** | Four crisp corner brackets `[ Word ]` snap onto a hero action keyword over a moving faint echo backdrop | `switch_pop.wav`, `pixabay_glitch_whoosh.mp3` |
+| **`RadialShockwaveReveal`** | Dark canvas bright star pinpoint blasts concentric glowing rings -> app icon snaps open -> flips back to crisp light | `geomorphism_boom.mp3`, `swell.wav` |
+| **`RollingDialCounter`** | Numeric dial ticks smoothly (`04 -> 10 minutes`) or KPI counts up cleanly on beat | `tick/click_tactile.wav`, `ping.wav` |
+| **`OrbitalAppWheel`** | Ecosystem app icons smoothly orbit a spinning central brand mark | `chime_luxury.wav` |
+| **`ZoomWhipTransition`** | Directional zoom-in / zoom-out whip transition with clean focus blur | `whip.wav`, `cine_whoosh_fast.mp3` |
+| **`MaskSlideReveal`** | Crisp `clip-path` editorial reveal for UI panels & response cards | `pixabay_swoosh.mp3`, `whoosh.wav` |
+| **`SubtleGlitchSlice`** | Brief `6–8f` controlled RGB digital slice for tech transitions | `pixabay_glitch_whoosh.mp3`, `laser_sweep.wav` |
 
-## 3. Kinetic Typography Scale & Motion (`KineticTypography.tsx`)
+## 3. Continuous Morphing & Camera Discipline
 
-Never render every headline at the exact same static size:
-- **Dynamic Scale Contrast:** Pair `28–32px` muted kickers with oversized `96–132px` hero numbers/keywords and `36–42px` tight sublines (`EditorialScaleLockup`).
-- **Staggered Word Pops:** Use `WordByWordPop` (`staggerFrames: 4`) to animate key phrases word-by-word with selective enlarged emphasis words and blur-in settles (`11px -> 0px`).
-- **Strict Readability Rule:** Never stack heavy camera blur on top of small UI copy; resolve focus pulls within `12–16` frames.
-
-## 4. Product-Authentic Interactive Motion (`InteractiveUI.tsx`)
-
-- **AI / Search Flows:** `StreamingPromptBar` (letter-by-letter prompt + send button click) -> `ThinkingShimmer` (rotating real scraped brand mark + gradient bar sweep) -> `StreamedResponseCard` (live word-streamed canvas).
-- **Workflow Pipelines:** Top tool chip dock -> cursor drags node -> `BezierWire` draws (`strokeDashoffset`) -> file drops -> sequential completion checkmarks.
-- **Physical Device Motion:** Rotate `BevelPhone3D` (`rotateZ: -90 -> 0`) smoothly when transitioning between landscape book/video modes and portrait views.
+- **Macro UI Zooms:** Instead of showing a tiny full dashboard where nothing is readable, zoom smoothly into one exact table row, toggle switch, or prompt card (`scale(1.0) -> scale(1.65)` centered on the button) as the cursor clicks it.
+- **Controlled Shake Budget:** Reserve optical shake (`strength: 6–14px`, `blur: 1.5–4.5px`, `10–14f` decay) strictly for hard drops/slams. Smooth morphs, pans, and focus pulls carry 80% of transitions.
+- **Interactive AI & Product Flows (`InteractiveUI.tsx`):** Letter-by-letter `StreamingPromptBar` -> spinning mark `ThinkingShimmer` -> `StreamedResponseCard` or bezier `BezierWire` node pipelines.
