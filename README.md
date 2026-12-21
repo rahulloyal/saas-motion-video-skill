@@ -1,30 +1,38 @@
 # SaaS Motion Video Skill (`saas-motion-video`)
 
-A cross-agent skill for producing **Apple-style and Framer-Motion 60fps SaaS motion-graphics videos & Instagram Reels (`9:16` and `16:9`)** using **Remotion**, **real web-scraped brand assets**, **3D beveled mockups**, **authentic interactive product UI flows**, **selective Apple 3D emojis**, **multi-stop gradients**, **free ElevenLabs-grade Hindi & English VO mastering**, and **beat-drop synced sound design**.
+[![Agent Skills Compatible](https://img.shields.io/badge/Agent_Skills-Compatible-0D9488?style=flat-square)](https://agentskills.io)
+[![Remotion 60fps](https://img.shields.io/badge/Remotion-60fps_Motion_Graphics-2563EB?style=flat-square)](https://www.remotion.dev)
+[![Claude Code & Codex](https://img.shields.io/badge/Claude_Code_|_Codex_|_Copilot_|_Antigravity-Supported-111827?style=flat-square)](https://github.com/rahulloyal/saas-motion-video-skill)
+[![License: MIT](https://img.shields.io/badge/License-MIT-F59E0B?style=flat-square)](./LICENSE)
 
-Compatible with **Claude Code**, **OpenAI Codex**, **GitHub Copilot**, **Cursor**, **Antigravity**, and 50+ [Agent Skills](https://agentskills.io) hosts.
+**An open-source AI Agent Skill for generating Apple-style and Framer-Motion `60fps` SaaS promo videos, Product Hunt launch films, and `9:16` Instagram Reels in Remotion.**
 
----
-
-## Key Capabilities
-
-1. **Web Brand Scraping (`scrape_brand_assets.py`):** Automatically pulls official SVG/PNG logos, CSS theme colors, fonts, and OpenGraph product media from any target website before coding—never invents fake logos or random color themes.
-2. **Pre-Production Video Blueprinting:** Structures scene flow, brand color tokens, big/small typographic scale hierarchy, authentic UI demos, FX, and SFX before writing a single TSX component.
-3. **Domain-Authentic Interactive UI (`InteractiveUI.tsx`):** Supports live prompt typing -> brand Thinking shimmer -> word-streamed results (ideal for AI apps like Gemini/ChatGPT/Claude), drag-and-drop bezier node pipelines, sliders, and `Cmd+K` workflows instead of random static screenshots.
-4. **Framer-Smooth FX & Kinetic Typography (`TransitionFX.tsx`, `KineticTypography.tsx`, `OpticalCamera.tsx`):** Zoom whips, mask clip reveals, radial beat-drop iris wipes, subtle RGB glitch slices, glass beam sweeps, staggered word pops, big/small editorial lockups, and controlled impact shake/blur.
-5. **Zero-Cost Studio Voiceover & 27-SFX Pack:** Split/EQ ElevenLabs audio (`prepare_audio.py`) or synthesize free Hindi/Hinglish/English studio neural VO (`generate_free_vo.py`), synced to RMS music drops and `27` bundled UI/whoosh/swoosh/glitch/impact SFX files.
+Give **Claude Code**, **OpenAI Codex**, **GitHub Copilot**, **Cursor**, or **Antigravity** this skill to turn any product URL, app screenshots, or screen recordings into broadcast-ready motion-graphics videos—complete with **automated web brand scraping**, **real 3D beveled iPhone & laptop mockups**, **authentic interactive UI flows**, **free Hindi & English studio voiceovers**, **beat-drop music syncing**, and **`27` curated UI/motion SFX**.
 
 ---
 
-## Installation
+## Why Developers & Creators Use This Skill
 
-### Claude Code (Desktop / VS Code / Terminal)
+Typical AI-generated videos suffer from flat `#FFFFFF`/`#000000` canvases, robotic nonstop voiceovers, broken aspect ratios, `"AI-Powered"` buzzword badges, and fake vector shapes. **`saas-motion-video`** fixes that with a strict **7-stage senior-designer workflow**:
+
+- **Live Web Brand & Theme Scraping (`scrape_brand_assets.py`):** Pulls official `.svg`/`.png` logos, CSS custom theme variables, primary/secondary hex colors, fonts, and OpenGraph media directly from any product homepage (`brand_manifest.json`).
+- **Pre-Production Video Blueprinting:** Locks scene order, exact brand palette, font pairing (max `2` families), dynamic big/small typographic contrast, and component choreography *before* writing code.
+- **Authentic Interactive Product UI (`InteractiveUI.tsx`):** Models real app mechanics instead of static slides—live letter-by-letter prompt typing (`StreamingPromptBar`), spinning brand mark + gradient thinking shimmer (`ThinkingShimmer`), streamed outputs (`StreamedResponseCard`), drag-and-drop bezier node pipelines (`BezierWire`), and 3D hardware frames (`BevelPhone3D`, `BevelLaptop3D`).
+- **Framer-Smooth FX Beyond Basic Shake (`TransitionFX.tsx` & `OpticalCamera.tsx`):** Directional zoom-whip transitions, editorial mask-clip reveals, beat-drop radial iris wipes, controlled `6–8f` RGB glitch slices, glass beam sweeps, staggered word-by-word pops, and damped optical focus pulls.
+- **Free ElevenLabs-Grade Audio & Beat Sync (`generate_free_vo.py` & `prepare_audio.py`):** Works seamlessly with **ElevenLabs** audio (`silencedetect` splitting + studio EQ) *or* free built-in neural voices (**English, Hindi, Hinglish**) paired with RMS beat-drop music detection and `27` curated SFX (`whoosh`, `swoosh`, `whip`, `glitch`, `swell`, `impact`, `page-turn`, `click`).
+- **Strict Visual QA Gate:** Enforces TypeScript `tsc --noEmit` + multi-frame keyframe still inspection before full `60fps` `h264` MP4 rendering.
+
+---
+
+## One-Command Installation
+
+### Claude Code (Desktop, VS Code, or CLI)
 ```text
 /plugin marketplace add rahulloyal/saas-motion-video-skill
 /plugin install saas-motion-video@saas-motion-video-skill
 ```
 
-### Codex / Copilot / Cursor / Local Agent Skills CLI
+### OpenAI Codex, GitHub Copilot, Cursor & Agent Skills CLI
 ```bash
 npx skills add rahulloyal/saas-motion-video-skill -g
 ```
@@ -34,19 +42,65 @@ Copy `skills/saas-motion-video/` into `.agents/skills/saas-motion-video/` (works
 
 ---
 
-## Repository Layout
+## Copy-Paste Example Prompts
+
+- **Instagram Reels Ad (Hindi / Hinglish, 9:16):**
+  > *"Use `saas-motion-video` to create a 45-second `9:16` Hindi Reels ad for my app at `https://myapp.com` using the screenshots in `./screens`, promoting Android and Windows only with an energetic bass drop."*
+- **AI Product Launch Video (16:9 or 9:16):**
+  > *"Use `saas-motion-video` to scrape brand colors and logo from `https://gemini.google.com`, blueprint a 40s launch reel showing real prompt typing, thinking shimmer, and streamed canvas output with smooth zoom-whip transitions."*
+- **ElevenLabs Script-First Workflow:**
+  > *"Use `saas-motion-video` to write a crisp, paused 50-second English voiceover script for ElevenLabs v4 and map out the Remotion scene blueprint first."*
+
+---
+
+## What's Included
+
+| Module | Contents | Role |
+| :--- | :--- | :--- |
+| **Canonical Skill** | [SKILL.md](./skills/saas-motion-video/SKILL.md) | 7-stage progressive workflow & pre-flight checklist |
+| **Playbooks (`references/`)** | [brand-research.md](./skills/saas-motion-video/references/brand-research.md), [script-playbook.md](./skills/saas-motion-video/references/script-playbook.md), [design-system.md](./skills/saas-motion-video/references/design-system.md), [motion-physics.md](./skills/saas-motion-video/references/motion-physics.md), [audio-mastering.md](./skills/saas-motion-video/references/audio-mastering.md) | Blueprinting, copywriting, palette/font discipline, FX limits & EQ curves |
+| **Automation (`scripts/`)** | `scrape_brand_assets.py`, `generate_free_vo.py`, `prepare_audio.py`, `fetch_apple_emojis.py`, `scaffold_video.py` | Zero-cost web scraping, neural TTS/EQ, RMS beat scanning & Remotion scaffolding |
+| **60fps TSX Kit (`templates/`)** | `OpticalCamera.tsx`, `StageGradients.tsx`, `DeviceMockups3D.tsx`, `MotionPrimitives.tsx`, `TransitionFX.tsx`, `KineticTypography.tsx`, `InteractiveUI.tsx`, `Sfx.tsx` | Production-tested Remotion React/TypeScript components |
+| **Audio Pack (`assets/sfx/`)** | `27` curated `.wav` / `.mp3` files | UI clicks, pops, whooshes, swooshes, whips, glitch cuts, swells & bass drops |
+
+---
+
+## Frequently Asked Questions (FAQ)
+
+<details>
+<summary><strong>How does this avoid looking like a generic AI-generated video?</strong></summary>
+
+It enforces hard rules against `"AI-Powered"` badges, cramped boxed captions, unmotivated neon glows, and repetitive static cards—combining web-scraped brand tokens, `<= 2` fonts, real device mockups, varied big/small kinetic typography, and authentic UI interactions.
+</details>
+
+<details>
+<summary><strong>Can it create voiceovers in Hindi, Hinglish, and English for free?</strong></summary>
+
+Yes. You can paste its paused script into **ElevenLabs** and split/EQ the MP3 via `prepare_audio.py`, or run `generate_free_vo.py` (`en_male`, `en_female`, `hi_male`, `hi_female`) for zero-cost neural voiceover generation with broadcast EQ.
+</details>
+
+<details>
+<summary><strong>Which AI coding agents work with this repository?</strong></summary>
+
+It includes native plugin & marketplace manifests for **Claude Code** (`.claude-plugin/`), **OpenAI Codex** (`.codex-plugin/`), **Agent Skills CLI / Copilot / Cursor** (`skills/saas-motion-video/` + `.agents/`), and **Antigravity** (`AGENTS.md`).
+</details>
+
+---
+
+## Repository Structure
 
 ```text
 saas-motion-video-skill/
 ├── .claude-plugin/           # Claude Code plugin & marketplace manifests
-├── .codex-plugin/            # Codex plugin manifest
-├── .agents/                  # Cross-agent marketplace manifest
-├── AGENTS.md                 # Shared agent instructions
-├── CLAUDE.md                 # Entry pointer for Claude Code
+├── .codex-plugin/            # OpenAI Codex plugin manifest
+├── .agents/                  # Cross-agent marketplace listing
+├── AGENTS.md                 # Shared agent contract
+├── CLAUDE.md                 # Claude Code entry pointer
+├── LICENSE                   # MIT License
 └── skills/saas-motion-video/
-    ├── SKILL.md              # Canonical 7-stage video workflow
-    ├── references/           # brand-research, script-playbook, design-system, motion-physics, audio-mastering
-    ├── scripts/              # scrape_brand_assets.py, generate_free_vo.py, prepare_audio.py, fetch_apple_emojis.py, scaffold_video.py
-    ├── templates/            # 8 60fps Remotion TSX primitives (OpticalCamera, StageGradients, DeviceMockups3D, MotionPrimitives, TransitionFX, KineticTypography, InteractiveUI, Sfx)
-    └── assets/sfx/           # 27 curated UI, whoosh, swoosh, whip, glitch, swell & impact SFX files
+    ├── SKILL.md
+    ├── references/
+    ├── scripts/
+    ├── templates/
+    └── assets/sfx/
 ```

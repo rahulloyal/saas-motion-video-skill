@@ -14,9 +14,14 @@
     "motion-graphics",
     "remotion",
     "apple-style",
-    "reels",
+    "instagram-reels",
+    "product-demo",
     "elevenlabs",
-    "sound-design"
+    "sound-design",
+    "3d-mockups",
+    "agent-skills",
+    "framer-motion",
+    "ffmpeg"
   ],
   "skills": "./skills/",
   "interface": {
