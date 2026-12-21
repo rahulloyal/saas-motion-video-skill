@@ -30,13 +30,14 @@ Instead of flat 2D zooming or static tilted rectangles:
 
 ---
 
-## 3. Proper Apple-Style Liquid Glass (`LiquidGlassPanel`)
+## 3. Proper Apple-Style Liquid Glass & Glassmorphism (`LiquidGlassPanel`)
 
-Flat `backdrop-filter: blur()` alone only makes a cloudy frosted card. Real Liquid Glass combines **4 physical layers**:
+Flat `backdrop-filter: blur()` alone only makes a cloudy frosted card. Real Liquid Glass combines **6 physical layers**:
 1. **Optical Edge Refraction:** `<feImage>` deterministic rounded-bevel displacement map (`refractionMode="bevel"`) keeps the center flat/readable while bending backdrop pixels around the curved perimeter rim. Use `refractionMode="liquid"` sparingly for organic water-like tension waves.
-2. **Chromatic Boost & Blur:** `blur(10px) saturate(1.65)` (gracefully falls back on non-Chromium engines).
-3. **Directional Specular Bevel Rim:** Masked `1.5px` angled linear gradient highlighting the top-left light source and grounding the lower edge.
-4. **Subtle Prism Edge & Ambient Shadow:** Whisper-quiet optical edge dispersion (`prismEdge: 0.12–0.25`) + layered contact shadow.
+2. **Real sRGB Chromatic Aberration (`aberration`):** Splits the refracted backdrop RGB channels (`<feColorMatrix>` + `<feOffset>` + `<feBlend mode="screen">` inside `colorInterpolationFilters="sRGB"`) so optical edge dispersion bends light like real curved crystal without blurring foreground text.
+3. **Procedural Frost & Glassmorphism (`frost`, `blurPx`, `saturate`):** Adds micro-crystalline frost scatter on top of `blur() saturate()` — choose `glassPreset="liquid" | "frosted" | "crystal" | "prism"` or tune `frost` (`0..1`) directly.
+4. **Directional Specular Bevel Rim & Sweep (`lightFrom`, `specularSweep`):** Masked `1.5px` angled linear gradient aligned with the scene key light (`top-left` 135°, `top-right` 225°) plus optional animated `SpecularSweep`.
+5. **Subtle Prism Edge & Grounded Layered Shadow (`prismEdge`, `elevation`):** Whisper-quiet optical edge dispersion (`prismEdge: 0.14–0.44`) + 3-tier directional shadow via `buildLayeredShadow`.
 
 > **Anti-Clutter Rule:** Liquid Glass needs **rich color, media, or grid geometry behind it** to refract. Never stick tiny text labels, badges, or fake status pills inside glass containers.
 
@@ -52,17 +53,26 @@ Never fake chromatic aberration with colored CSS `box-shadow` borders.
 
 ---
 
-## 5. True Fisheye / Barrel Lens & Pro Zooms
+## 5. True Fisheye / Barrel Lens & Smooth Keyframed SFX Zooms
 
 - **`FisheyeLensStage`:** Uses a pure-TypeScript deterministic radial BMP displacement map (`buildDisplacementBmp`) fed into `<feImage>` + `<feDisplacementMap>` with cubic radial falloff (keeps center text cleaner, curves outer lines outward for barrel / inward for pincushion). Automatically applies corner-zoom compensation (`autoCompensateZoom`) so black edge gaps never show.
 - **Optional Remotion Native Path (v4.0.464+):** If the project has `@remotion/effects` installed, `<Video>`, `<Img>`, `<Solid>`, or `<HtmlInCanvas>` layers also accept native `barrelDistortion({ amount: 0.25 })` and `chromaticAberration({ amount: 6, angle: 0 })`.
+- **`SmoothKeyframedZoom` (Multi-Keyframe Zoom-In / Zoom-Out + SFX):** Accepts `ZoomKeyframe[]` (`{ frame, scale, panX, panY, rotateZ }`) with smooth cubic-bezier segment interpolation, velocity-derived motion blur (0 at rest), subtle chromatic surge, and automatic `<ZoomSfx>` sync on every zoom-in / zoom-out beat.
 - **`DollyZoomStage` (Vertigo Effect):** Moves foreground closer while counter-scaling background away and shifting `perspective` (`1700px -> 820px`) for controlled cinematic tension.
-- **`CrashZoomStage`:** Fast asymmetric `Easing.bezier(0.76, 0, 0.24, 1)` punch straight onto a real UI target `(originX, originY)` with **velocity-derived motion blur & optional micro-chromatic peak** that automatically hits `0` at start/end rest.
-- **`ZoomThroughPortal`:** Dives cleanly through a focal card, icon, or lens (`scale 1 -> 8.5`) into the next scene. Pair with `fast_whoosh.mp3` or `whip.wav`.
+- **`CrashZoomStage`:** Smooth anticipation-surge-settle curve (`smoothAnticipation={true}`) targeting `(originX, originY)` with **velocity-derived motion blur, optional micro-chromatic peak**, and synced `ZoomSfx` (`fast_whoosh.mp3` + lock `pop`).
+- **`ZoomThroughPortal`:** Dives cleanly through a focal card, icon, or lens (`scale 1 -> 8.5`) into the next scene with automatic `ZoomSfx` (`cine_whoosh_impact.mp3` / `whoosh.wav`).
 
 ---
 
-## 6. Procedural Surface Textures (`SurfaceTextures.tsx`)
+## 6. Coherent Studio Lighting & Grounded Shadows (`LightingAndShadows.tsx`)
+
+- **Single Scene Light Direction (`lightFrom`):** Lock `"top-left"` (135° default) or `"top-right"` (225°) across `StageGradient` (`lighting="soft" | "dramatic"`), `StudioKeyLight`, `LiquidGlassPanel`, `TiltedSheet3D`, `BevelPhone3D`, and `BevelLaptop3D`. Specular highlights face the key light; cast shadows fall opposite.
+- **3-Tier Physical Shadows (`buildLayeredShadow`):** Never use single harsh drop-shadows. Combine (1) tight contact shadow + (2) directional cast shadow + (3) soft ambient penumbra (+ optional subtle brand bounce tint on `hero`/`floating` surfaces).
+- **Where Shadows Belong vs Skip:** Use `"hero"`/`"floating"` + `GroundedContactShadow` for 3D devices, floating cards, and Liquid Glass panels; use `"card"` for elevated UI prompts/responses; keep `"flat"` (zero shadow) on direct canvas headlines and inline pills. Use `RimLightHalo` behind dark-stage hardware so dark objects separate crisply.
+
+---
+
+## 7. Procedural Surface Textures (`SurfaceTextures.tsx`)
 
 All `8` textures are 100% procedural (zero PNG downloads, crisp at 1080p/4K, unique sanitized SVG IDs):
 

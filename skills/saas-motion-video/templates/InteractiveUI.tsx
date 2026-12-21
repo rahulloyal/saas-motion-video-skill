@@ -1,6 +1,7 @@
 import React from "react";
 import { Img, interpolate, spring, useCurrentFrame, useVideoConfig } from "remotion";
 import { DEFAULT_FONT_STACK } from "./MotionPrimitives";
+import { LightDirection, buildLayeredShadow } from "./LightingAndShadows";
 
 /**
  * Authentic Streaming Prompt Input (for AI / Search / Command-driven apps like Gemini, Linear, Notion).
@@ -13,6 +14,7 @@ export const StreamingPromptBar: React.FC<{
   accentColor?: string;
   logoSrc?: string;
   dark?: boolean;
+  lightFrom?: LightDirection;
   fontFamily?: string;
 }> = ({
   promptText,
@@ -22,6 +24,7 @@ export const StreamingPromptBar: React.FC<{
   accentColor = "#4285F4",
   logoSrc,
   dark = false,
+  lightFrom = "top-left",
   fontFamily = DEFAULT_FONT_STACK,
 }) => {
   const frame = useCurrentFrame();
@@ -39,7 +42,7 @@ export const StreamingPromptBar: React.FC<{
         borderRadius: 28,
         background: dark ? "rgba(24, 27, 36, 0.92)" : "rgba(255, 255, 255, 0.96)",
         border: `1.5px solid ${dark ? "rgba(255,255,255,0.12)" : "rgba(15,23,42,0.10)"}`,
-        boxShadow: dark ? "0 24px 54px rgba(0,0,0,0.45)" : "0 22px 52px rgba(15,23,42,0.10)",
+        boxShadow: buildLayeredShadow({ elevation: "floating", lightFrom, dark, insetHighlight: true }),
         padding: "18px 22px",
         display: "flex",
         alignItems: "center",
@@ -163,6 +166,7 @@ export const StreamedResponseCard: React.FC<{
   wordsPerFrame?: number;
   accentColor?: string;
   dark?: boolean;
+  lightFrom?: LightDirection;
   fontFamily?: string;
   children?: React.ReactNode;
 }> = ({
@@ -172,6 +176,7 @@ export const StreamedResponseCard: React.FC<{
   wordsPerFrame = 0.35,
   accentColor = "#2563EB",
   dark = false,
+  lightFrom = "top-left",
   fontFamily = DEFAULT_FONT_STACK,
   children,
 }) => {
@@ -189,7 +194,7 @@ export const StreamedResponseCard: React.FC<{
         borderRadius: 26,
         background: dark ? "rgba(22, 26, 35, 0.94)" : "rgba(255, 255, 255, 0.96)",
         border: `1.5px solid ${dark ? "rgba(255,255,255,0.11)" : "rgba(15,23,42,0.09)"}`,
-        boxShadow: dark ? "0 24px 56px rgba(0,0,0,0.42)" : "0 22px 52px rgba(15,23,42,0.09)",
+        boxShadow: buildLayeredShadow({ elevation: "card", lightFrom, dark, insetHighlight: true }),
         padding: "24px 26px",
         transform: `translateY(${interpolate(entry, [0, 1], [24, 0]).toFixed(1)}px)`,
         opacity: entry,

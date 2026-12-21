@@ -1,6 +1,7 @@
 import React from "react";
 import { AbsoluteFill, useCurrentFrame } from "remotion";
 import { TextureOverlay, TexturePreset } from "./SurfaceTextures";
+import { LightDirection, StudioKeyLight } from "./LightingAndShadows";
 
 export interface StagePreset {
   baseGradient: string;
@@ -205,6 +206,9 @@ export const StageGradient: React.FC<{
   /** Optional subtle procedural surface texture (pick at most one per scene). */
   texture?: TexturePreset;
   textureOpacity?: number;
+  /** Coherent studio key-light rig ("soft" default, "dramatic" for hero/dark scenes, "none" off). */
+  lighting?: "soft" | "dramatic" | "none";
+  lightFrom?: LightDirection;
   children?: React.ReactNode;
 }> = ({
   preset = "cleanBokeh",
@@ -212,6 +216,8 @@ export const StageGradient: React.FC<{
   showGrid = false,
   texture,
   textureOpacity,
+  lighting = "soft",
+  lightFrom = "top-left",
   children,
 }) => {
   const frame = useCurrentFrame();
@@ -281,6 +287,14 @@ export const StageGradient: React.FC<{
             opacity: 0.42,
             pointerEvents: "none",
           }}
+        />
+      )}
+      {lighting !== "none" && (
+        <StudioKeyLight
+          direction={lightFrom}
+          dark={Boolean(m.isDark)}
+          intensity={lighting === "dramatic" ? 1.35 : 0.85}
+          keyColor={brandColors ? hexToRgba(brandColors.primary, m.isDark ? 0.14 : 0.12) : undefined}
         />
       )}
       {texture && (

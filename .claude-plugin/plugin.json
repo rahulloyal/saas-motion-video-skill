@@ -1,7 +1,7 @@
 {
   "name": "saas-motion-video",
-  "version": "1.3.0",
-  "description": "Senior-designer SaaS motion-graphics skill for Remotion: Apple-style 60fps animations, brand-locked 60-30-10 design psychology (zero micro-label clutter, zero uninvited pink/purple gradients), selective 3D perspective camera rig, Liquid Glass refraction, sRGB chromatic aberration & blur, radial fisheye, dolly/crash zooms, 8 procedural textures, ElevenLabs-grade VO EQ, and beat-drop syncing.",
+  "version": "1.4.0",
+  "description": "Senior-designer SaaS motion-graphics skill for Remotion: Apple-style 60fps animations, brand-locked 60-30-10 design psychology, coherent studio lighting & 3-tier grounded shadows, Liquid Glass + glassmorphism (sRGB chromatic aberration, procedural frost, bevel refraction), smooth keyframed SFX zoom-in/zoom-out & glitch SFX pairing, 3D perspective rig, radial fisheye, 8 procedural textures, ElevenLabs-grade VO EQ, and beat-drop syncing.",
   "author": {
     "name": "Rahul Loyal"
   },

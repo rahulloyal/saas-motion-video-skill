@@ -30,7 +30,11 @@ Layer subtle micro-SFX on **every visual beat**—clicks, pops, switches, whips,
 | :--- | :--- | :--- |
 | **Inline pill / badge pop** | `ui_pop.mp3`, `pixabay_ui_pop.mp3`, `hard_pop.mp3` | `0.26–0.34` |
 | **Cursor hover / button click / toggle** | `click_tactile.wav`, `pixabay_ui_click.mp3`, `mouse-click.wav`, `switch.wav`, `switch_pop.wav` | `0.30–0.42` |
-| **Zoom whip / tilted UI sweep** | `whip.wav`, `fast_whoosh.mp3`, `pixabay_swoosh.mp3`, `cine_whoosh_fast.mp3`, `whoosh.wav` | `0.30–0.38` |
-| **Tech / focus bracket glitch cut** | `pixabay_glitch_whoosh.mp3`, `laser_sweep.wav` | `0.32–0.40` |
+| **Zoom-in / Zoom-out / Whip (`ZoomSfx`)** | `cine_whoosh_fast.mp3` (in), `whoosh.wav` (out), `fast_whoosh.mp3` (crash), `cine_whoosh_impact.mp3` (portal), `whip.wav`, `pixabay_swoosh.mp3` | `0.32–0.42` |
+| **Glitch slice / digital cut (`GlitchSfx`)** | `pixabay_glitch_whoosh.mp3` + transient `switch_pop.wav` or `laser_sweep.wav` (auto-wired in `SubtleGlitchSlice`) | `0.32–0.40` |
 | **Radial shockwave / drop reveal** | `geomorphism_boom.mp3`, `impact_drop.wav`, `big_impact.mp3`, `swell.wav` | `0.40–0.50` |
 | **Task completion / confirmation** | `chime_luxury.wav`, `pixabay_success_chime.mp3`, `ping.wav`, `page-turn.wav` | `0.35–0.44` |
+
+### Mandatory Glitch & Zoom SFX Sync Rules
+- **Every glitch effect needs a Glitch SFX:** Never render a silent `SubtleGlitchSlice` or `ChromaticAberrationStage` digital cut. `SubtleGlitchSlice` enables `<GlitchSfx />` by default (`withSfx={true}`); if building a custom glitch pulse, mount `<GlitchSfx at={frame} />` explicitly.
+- **Lead-time alignment on Zoom-In & Zoom-Out:** Use `<ZoomSfx at={peakVelocityFrame} mode="in" | "out" | "crash" | "portal" lockAtFrame={endFrame} />` (or `withSfx={true}` on `SmoothKeyframedZoom`, `CrashZoomStage`, `ZoomWhipTransition`, and `ZoomThroughPortal`) so the whoosh swells smoothly across the acceleration curve and locks cleanly on settle.

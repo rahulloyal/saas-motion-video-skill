@@ -1,36 +1,69 @@
 import React from "react";
 import { AbsoluteFill, Easing, interpolate, spring, useCurrentFrame, useVideoConfig } from "remotion";
 import { ChromaticAberrationStage } from "./OpticsAndGlass";
+import { GlitchSfx, ZoomSfx } from "./Sfx";
 
 /**
- * Smooth directional Zoom-In / Zoom-Out Whip with optical motion blur
- * and optional velocity-linked chromatic fringe (pair with fast_whoosh / whip SFX).
+ * Smooth keyframed directional Zoom-In / Zoom-Out Whip with anticipation,
+ * velocity-linked optical motion blur, optional RGB chromatic fringe, and synced Zoom SFX.
  */
 export const ZoomWhipTransition: React.FC<{
   mode: "in" | "out";
   startFrame?: number;
   durationFrames?: number;
-  /** Optional peak RGB aberration in px at max whip blur (0 = clean zoom whip). */
+  originX?: string;
+  originY?: string;
+  /** Optional peak RGB aberration in px at max whip velocity (0 = clean zoom whip). */
   chromaticPeak?: number;
+  /** Automatically pair directional zoom whoosh SFX (`cine_whoosh_fast` / `whoosh`). */
+  withSfx?: boolean;
+  sfxVolume?: number;
   children: React.ReactNode;
-}> = ({ mode, startFrame = 0, durationFrames = 18, chromaticPeak = 0, children }) => {
+}> = ({
+  mode,
+  startFrame = 0,
+  durationFrames = 22,
+  originX = "50%",
+  originY = "50%",
+  chromaticPeak = 0,
+  withSfx = true,
+  sfxVolume,
+  children,
+}) => {
   const frame = useCurrentFrame();
-  const p = interpolate(frame - startFrame, [0, durationFrames], [0, 1], {
+  const sampleScale = (f: number) => {
+    const p = interpolate(f - startFrame, [0, durationFrames], [0, 1], {
+      extrapolateLeft: "clamp",
+      extrapolateRight: "clamp",
+    });
+    return mode === "in"
+      ? interpolate(p, [0, 0.14, 0.55, 1], [1.28, 1.31, 1.04, 1.0], {
+          easing: Easing.bezier(0.22, 1, 0.36, 1),
+        })
+      : interpolate(p, [0, 0.16, 0.62, 1], [1.0, 1.025, 0.88, 0.84], {
+          easing: Easing.bezier(0.32, 0, 0.24, 1),
+        });
+  };
+
+  const scale = sampleScale(frame);
+  const vel = Math.abs(scale - sampleScale(frame - 1));
+  const blur = Math.min(10, vel * 150);
+  const chroma = Math.min(chromaticPeak, vel * 95 * (chromaticPeak / 4 || 0));
+  const pOp = interpolate(frame - startFrame, [0, durationFrames], [0, 1], {
     extrapolateLeft: "clamp",
     extrapolateRight: "clamp",
-    easing: mode === "in" ? Easing.out(Easing.cubic) : Easing.in(Easing.cubic),
   });
-
-  const scale = mode === "in" ? interpolate(p, [0, 1], [1.26, 1.0]) : interpolate(p, [0, 1], [1.0, 0.86]);
-  const blur = mode === "in" ? interpolate(p, [0, 0.5, 1], [10, 2, 0]) : interpolate(p, [0, 0.5, 1], [0, 3, 10]);
-  const chroma = mode === "in" ? interpolate(p, [0, 0.45, 1], [chromaticPeak, chromaticPeak * 0.35, 0]) : interpolate(p, [0, 0.55, 1], [0, chromaticPeak * 0.35, chromaticPeak]);
-  const opacity = mode === "in" ? interpolate(p, [0, 0.35], [0, 1], { extrapolateRight: "clamp" }) : interpolate(p, [0.55, 1], [1, 0], { extrapolateLeft: "clamp" });
+  const opacity =
+    mode === "in"
+      ? interpolate(pOp, [0, 0.28], [0, 1], { extrapolateRight: "clamp" })
+      : interpolate(pOp, [0.58, 1], [1, 0], { extrapolateLeft: "clamp" });
 
   const inner = (
     <AbsoluteFill
       style={{
         transform: `scale(${scale.toFixed(4)})`,
-        filter: blur > 0.3 ? `blur(${blur.toFixed(1)}px)` : undefined,
+        transformOrigin: `${originX} ${originY}`,
+        filter: blur > 0.3 ? `blur(${blur.toFixed(2)}px)` : undefined,
         opacity,
       }}
     >
@@ -38,12 +71,20 @@ export const ZoomWhipTransition: React.FC<{
     </AbsoluteFill>
   );
 
-  return chromaticPeak > 0.2 ? (
-    <ChromaticAberrationStage amount={chroma} blurAmount={Math.min(2.5, chroma * 0.35)} angleDeg={0}>
-      {inner}
-    </ChromaticAberrationStage>
-  ) : (
-    inner
+  const stage =
+    chromaticPeak > 0.2 ? (
+      <ChromaticAberrationStage amount={chroma} blurAmount={Math.min(2.5, chroma * 0.35)} angleDeg={0}>
+        {inner}
+      </ChromaticAberrationStage>
+    ) : (
+      inner
+    );
+
+  return (
+    <>
+      {withSfx && <ZoomSfx at={startFrame + Math.round(durationFrames * 0.28)} mode={mode} volume={sfxVolume} />}
+      {stage}
+    </>
   );
 };
 
@@ -138,41 +179,67 @@ export const MaskSlideReveal: React.FC<{
 };
 
 /**
- * Controlled Digital Glitch Slice (6-10 frames max; pair with pixabay_glitch_whoosh.mp3).
+ * Controlled Digital Glitch Slice (6-10 frames max) with multi-band horizontal displacement,
+ * sRGB chromatic split, and automatically synced Glitch SFX (`pixabay_glitch_whoosh.mp3`).
  */
 export const SubtleGlitchSlice: React.FC<{
   atFrame: number;
   durationFrames?: number;
   intensity?: number;
+  /** Automatically pair `GlitchSfx` at `atFrame` (set false if layering multiple slices on the same beat). */
+  withSfx?: boolean;
+  sfxVolume?: number;
+  accentStyle?: "laser" | "pop";
   children: React.ReactNode;
-}> = ({ atFrame, durationFrames = 8, intensity = 10, children }) => {
+}> = ({ atFrame, durationFrames = 8, intensity = 10, withSfx = true, sfxVolume = 0.36, accentStyle = "pop", children }) => {
   const frame = useCurrentFrame();
   const dt = frame - atFrame;
   const active = dt >= 0 && dt < durationFrames;
 
+  const sfxNode = withSfx ? <GlitchSfx at={atFrame} volume={sfxVolume} accentStyle={accentStyle} /> : null;
+
   if (!active) {
-    return <AbsoluteFill>{children}</AbsoluteFill>;
+    return (
+      <>
+        {sfxNode}
+        <AbsoluteFill>{children}</AbsoluteFill>
+      </>
+    );
   }
 
-  const jitterX = Math.sin(dt * 4.7) * intensity;
-  const chroma = Math.max(2, intensity * 0.55);
+  const envelope = Math.sin((dt / Math.max(1, durationFrames - 1)) * Math.PI);
+  const jitterX = Math.sin(dt * 4.7) * intensity * (0.55 + envelope * 0.45);
+  const chroma = Math.max(2, intensity * 0.55 * (0.5 + envelope * 0.5));
 
   return (
-    <ChromaticAberrationStage amount={chroma} blurAmount={Math.min(2, chroma * 0.3)} angleDeg={0}>
-      <AbsoluteFill>
-        <AbsoluteFill style={{ transform: `translateX(${jitterX.toFixed(1)}px)` }}>{children}</AbsoluteFill>
-        <AbsoluteFill
-          style={{
-            clipPath: `inset(${(dt * 11) % 65}% 0 ${(30 + dt * 7) % 50}% 0)`,
-            transform: `translateX(${(-jitterX * 1.4).toFixed(1)}px)`,
-            opacity: 0.72,
-            pointerEvents: "none",
-          }}
-        >
-          {children}
+    <>
+      {sfxNode}
+      <ChromaticAberrationStage amount={chroma} blurAmount={Math.min(2.2, chroma * 0.32)} angleDeg={0}>
+        <AbsoluteFill>
+          <AbsoluteFill style={{ transform: `translateX(${jitterX.toFixed(1)}px)` }}>{children}</AbsoluteFill>
+          <AbsoluteFill
+            style={{
+              clipPath: `inset(${(dt * 11) % 62}% 0 ${(28 + dt * 7) % 48}% 0)`,
+              transform: `translateX(${(-jitterX * 1.45).toFixed(1)}px)`,
+              opacity: 0.78,
+              pointerEvents: "none",
+            }}
+          >
+            {children}
+          </AbsoluteFill>
+          <AbsoluteFill
+            style={{
+              clipPath: `inset(${(48 + dt * 13) % 72}% 0 ${(8 + dt * 9) % 24}% 0)`,
+              transform: `translateX(${(jitterX * 1.25).toFixed(1)}px)`,
+              opacity: 0.65,
+              pointerEvents: "none",
+            }}
+          >
+            {children}
+          </AbsoluteFill>
         </AbsoluteFill>
-      </AbsoluteFill>
-    </ChromaticAberrationStage>
+      </ChromaticAberrationStage>
+    </>
   );
 };
 

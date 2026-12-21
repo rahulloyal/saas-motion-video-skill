@@ -1,6 +1,7 @@
 import React from "react";
 import { AbsoluteFill, Easing, Img, interpolate, spring, useCurrentFrame, useVideoConfig } from "remotion";
 import { DEFAULT_FONT_STACK } from "./MotionPrimitives";
+import { LightDirection, buildLayeredShadow } from "./LightingAndShadows";
 
 /**
  * Pattern from Reference 1 & 2:
@@ -191,6 +192,8 @@ export const TiltedSheet3D: React.FC<{
   /** Optional subtle physical slab depth in px (0 = thin glass sheet, 6–14 = tactile 3D card). */
   depthThickness?: number;
   depthColor?: string;
+  lightFrom?: LightDirection;
+  dark?: boolean;
   children: React.ReactNode;
 }> = ({
   width = 860,
@@ -202,6 +205,8 @@ export const TiltedSheet3D: React.FC<{
   rimColor = "rgba(15, 23, 42, 0.14)",
   depthThickness = 0,
   depthColor = "#CBD5E1",
+  lightFrom = "top-left",
+  dark = false,
   children,
 }) => (
   <div
@@ -223,7 +228,7 @@ export const TiltedSheet3D: React.FC<{
           borderRadius: 26,
           background: depthColor,
           transform: `translateZ(-${depthThickness}px)`,
-          boxShadow: "0 44px 96px rgba(15, 23, 42, 0.24)",
+          boxShadow: buildLayeredShadow({ elevation: "hero", lightFrom, dark }),
           pointerEvents: "none",
         }}
       />
@@ -236,7 +241,7 @@ export const TiltedSheet3D: React.FC<{
         borderRadius: 26,
         background: "#FFFFFF",
         border: "1.5px solid rgba(255,255,255,0.92)",
-        boxShadow: `0 38px 86px rgba(15, 23, 42, 0.22), 0 0 32px ${rimColor}`,
+        boxShadow: `${buildLayeredShadow({ elevation: "floating", lightFrom, dark, insetHighlight: true })}, 0 0 32px ${rimColor}`,
         overflow: "hidden",
       }}
     >
@@ -396,7 +401,7 @@ export const OrbitalAppWheel: React.FC<{
               height: orbitSize + 20,
               borderRadius: 22,
               background: "#FFFFFF",
-              boxShadow: "0 16px 34px rgba(15,23,42,0.12)",
+              boxShadow: buildLayeredShadow({ elevation: "card" }),
               display: "flex",
               alignItems: "center",
               justifyContent: "center",

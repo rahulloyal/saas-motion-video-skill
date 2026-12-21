@@ -1,4 +1,5 @@
 import React from "react";
+import { GroundedContactShadow, LightDirection, buildLayeredShadow } from "./LightingAndShadows";
 
 /**
  * 3D Beveled iPhone / Android Flagship Frame with chamfer edge, side buttons,
@@ -13,6 +14,8 @@ export const BevelPhone3D: React.FC<{
   scale?: number;
   hideDynamicIsland?: boolean;
   sheenPhase?: number;
+  lightFrom?: LightDirection;
+  showContactShadow?: boolean;
   children: React.ReactNode;
 }> = ({
   width = 370,
@@ -23,10 +26,13 @@ export const BevelPhone3D: React.FC<{
   scale = 1,
   hideDynamicIsland = false,
   sheenPhase = 0.3,
+  lightFrom = "top-left",
+  showContactShadow = true,
   children,
 }) => {
   const bezel = 13;
   const outerR = 56;
+  const frameShadow = buildLayeredShadow({ elevation: "hero", lightFrom, insetHighlight: true });
   return (
     <div
       style={{
@@ -48,7 +54,7 @@ export const BevelPhone3D: React.FC<{
           borderRadius: outerR,
           background: "linear-gradient(135deg, #FFFFFF 0%, #CBD5E1 30%, #94A3B8 68%, #E2E8F0 100%)",
           padding: 4,
-          boxShadow: "0 40px 88px rgba(15,23,42,0.22), inset 0 2px 2px rgba(255,255,255,0.95)",
+          boxShadow: frameShadow,
         }}
       >
         <div
@@ -100,6 +106,14 @@ export const BevelPhone3D: React.FC<{
           </div>
         </div>
       </div>
+      {showContactShadow && (
+        <GroundedContactShadow
+          width={Math.round(width * 0.92)}
+          height={44}
+          lightFrom={lightFrom}
+          style={{ position: "absolute", left: "4%", bottom: -36, zIndex: -1 }}
+        />
+      )}
     </div>
   );
 };
@@ -112,9 +126,13 @@ export const BevelLaptop3D: React.FC<{
   rotateX?: number;
   rotateY?: number;
   scale?: number;
+  lightFrom?: LightDirection;
+  showContactShadow?: boolean;
   children: React.ReactNode;
-}> = ({ width = 760, rotateX = 5, rotateY = -4, scale = 1, children }) => {
+}> = ({ width = 760, rotateX = 5, rotateY = -4, scale = 1, lightFrom = "top-left", showContactShadow = true, children }) => {
   const screenH = Math.round(width * 0.625);
+  const lidShadow = buildLayeredShadow({ elevation: "floating", lightFrom, insetHighlight: true });
+  const deckShadow = buildLayeredShadow({ elevation: "hero", lightFrom });
   return (
     <div
       style={{
@@ -130,7 +148,7 @@ export const BevelLaptop3D: React.FC<{
           borderRadius: "24px 24px 10px 10px",
           background: "linear-gradient(145deg, #E2E8F0 0%, #94A3B8 100%)",
           padding: 4,
-          boxShadow: "0 34px 72px rgba(15, 23, 42, 0.20), inset 0 1px 2px rgba(255,255,255,0.95)",
+          boxShadow: lidShadow,
         }}
       >
         <div
@@ -168,7 +186,7 @@ export const BevelLaptop3D: React.FC<{
           height: 22,
           borderRadius: "4px 4px 18px 18px",
           background: "linear-gradient(180deg, #F1F5F9 0%, #CBD5E1 65%, #94A3B8 100%)",
-          boxShadow: "0 18px 34px rgba(15, 23, 42, 0.22)",
+          boxShadow: deckShadow,
           position: "relative",
         }}
       >
@@ -185,6 +203,14 @@ export const BevelLaptop3D: React.FC<{
           }}
         />
       </div>
+      {showContactShadow && (
+        <GroundedContactShadow
+          width={Math.round(width * 1.04)}
+          height={46}
+          lightFrom={lightFrom}
+          style={{ position: "absolute", left: "-2%", bottom: -32, zIndex: -1 }}
+        />
+      )}
     </div>
   );
 };

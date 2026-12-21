@@ -1,6 +1,8 @@
 import React, { useId, useMemo } from "react";
 import { AbsoluteFill, Easing, interpolate, spring, useCurrentFrame, useVideoConfig } from "remotion";
 import { DEFAULT_FONT_STACK } from "./MotionPrimitives";
+import { LightDirection, ShadowElevation, SpecularSweep, buildLayeredShadow, getRimLightAngle } from "./LightingAndShadows";
+import { ZoomSfx } from "./Sfx";
 
 function sanitizeId(raw: string): string {
   return raw.replace(/[^a-zA-Z0-9_-]/g, "");
@@ -118,9 +120,24 @@ function getGlassBevelMapUri(size = 96, bevelWidth = 0.24): string {
  * 1. APPLE-STYLE LIQUID GLASS (True Edge Refraction + Specular Bevel Rim)
  * ============================================================================ */
 
+export type LiquidGlassPreset = "liquid" | "frosted" | "crystal" | "prism";
+
+const GLASS_PRESET_DEFAULTS: Record<
+  LiquidGlassPreset,
+  { distortion: number; blur: number; saturate: number; aberration: number; frost: number; prismEdge: number }
+> = {
+  liquid: { distortion: 22, blur: 12, saturate: 1.68, aberration: 1.9, frost: 0.24, prismEdge: 0.22 },
+  frosted: { distortion: 10, blur: 24, saturate: 1.82, aberration: 0.9, frost: 0.68, prismEdge: 0.14 },
+  crystal: { distortion: 26, blur: 8, saturate: 1.75, aberration: 2.8, frost: 0.12, prismEdge: 0.34 },
+  prism: { distortion: 28, blur: 11, saturate: 1.9, aberration: 3.6, frost: 0.2, prismEdge: 0.44 },
+};
+
 /**
- * True optical Liquid Glass surface using SVG `<feDisplacementMap>` + `backdrop-filter`
- * (with automatic `blur() + saturate()` fallback for non-Chromium engines).
+ * True optical Apple-style Liquid Glass + Glassmorphism surface:
+ * - Optical edge bevel refraction (`<feImage>` + `<feDisplacementMap>`)
+ * - Real sRGB backdrop chromatic aberration (`aberration` RGB channel dispersion)
+ * - Procedural frosted micro-crystal scatter (`frost`) + glassmorphism `blur()`/`saturate()`
+ * - Directional specular bevel rim, optional light sweep & 3-tier directional shadow
  *
  * RESTRAINT RULE:
  * Reserve strictly for 1–2 hero floating surfaces (e.g., dock bar, floating focus lens,
@@ -129,11 +146,16 @@ function getGlassBevelMapUri(size = 96, bevelWidth = 0.24): string {
  */
 export const LiquidGlassPanel: React.FC<{
   children: React.ReactNode;
+  glassPreset?: LiquidGlassPreset;
   refractionMode?: "bevel" | "liquid" | "subtle";
   /** Displacement strength in px (recommended 12..34 for bevel, 6..18 for liquid). */
   distortionScale?: number;
   /** Bevel width fraction (0.08..0.42) — only for refractionMode="bevel". */
   bevelWidth?: number;
+  /** Real sRGB chromatic aberration dispersion in px inside the refracted backdrop (0 = off). */
+  aberration?: number;
+  /** Frosted glassmorphism micro-crystal surface scatter 0..1 (0 = clear crystal, 0.68 = heavy frost). */
+  frost?: number;
   blurPx?: number;
   saturate?: number;
   borderRadius?: number;
@@ -141,34 +163,59 @@ export const LiquidGlassPanel: React.FC<{
   tintColor?: string;
   /** Dark stage switches specular highlight intensity cleanly. */
   dark?: boolean;
-  /** Specular top-left light angle in degrees. */
+  /** Consistent studio light source direction for rim highlight & cast shadow. */
+  lightFrom?: LightDirection;
+  /** Optional explicit angle override in degrees. */
   rimLightAngle?: number;
-  /** Optional subtle optical prism rim fringe (0..1, keep low e.g. 0.15–0.35). */
+  /** Shadow depth tier around the floating glass panel. */
+  elevation?: ShadowElevation;
+  /** Optional subtle optical prism rim fringe (0..1, keep low e.g. 0.15–0.44). */
   prismEdge?: number;
+  /** Optional animated specular reflection sweep across the glass surface. */
+  specularSweep?: boolean;
   padding?: React.CSSProperties["padding"];
   style?: React.CSSProperties;
 }> = ({
   children,
+  glassPreset = "liquid",
   refractionMode = "bevel",
-  distortionScale = 22,
+  distortionScale,
   bevelWidth = 0.24,
-  blurPx = 10,
-  saturate = 1.65,
+  aberration,
+  frost,
+  blurPx,
+  saturate,
   borderRadius = 28,
   tintColor,
   dark = false,
-  rimLightAngle = 135,
-  prismEdge = 0.18,
+  lightFrom = "top-left",
+  rimLightAngle,
+  elevation = "floating",
+  prismEdge,
+  specularSweep = false,
   padding = 24,
   style,
 }) => {
   const uid = sanitizeId(useId());
   const filterId = `lg-${refractionMode}-${uid}`;
+  const frostId = `lg-frost-${uid}`;
   const bevelUri = useMemo(() => getGlassBevelMapUri(96, bevelWidth), [bevelWidth]);
 
-  const effectiveScale = refractionMode === "subtle" ? Math.min(10, distortionScale * 0.45) : distortionScale;
-  const resolvedTint = tintColor ?? (dark ? "rgba(255, 255, 255, 0.08)" : "rgba(255, 255, 255, 0.34)");
-  const prismOp = Math.max(0, Math.min(0.6, prismEdge));
+  const defaults = GLASS_PRESET_DEFAULTS[glassPreset];
+  const rawDistortion = distortionScale ?? defaults.distortion;
+  const effectiveScale = refractionMode === "subtle" ? Math.min(10, rawDistortion * 0.45) : rawDistortion;
+  const effectiveBlur = blurPx ?? defaults.blur;
+  const effectiveSat = saturate ?? defaults.saturate;
+  const effectiveAberration = Math.max(0, Math.min(8, aberration ?? defaults.aberration));
+  const effectiveFrost = Math.max(0, Math.min(1, frost ?? defaults.frost));
+  const resolvedAngle = rimLightAngle ?? getRimLightAngle(lightFrom);
+  const resolvedTint =
+    tintColor ??
+    (dark
+      ? `rgba(255, 255, 255, ${(0.06 + effectiveFrost * 0.09).toFixed(3)})`
+      : `rgba(255, 255, 255, ${(0.24 + effectiveFrost * 0.28).toFixed(3)})`);
+  const prismOp = Math.max(0, Math.min(0.65, prismEdge ?? defaults.prismEdge));
+  const boxShadow = buildLayeredShadow({ elevation, lightFrom, dark, insetHighlight: true });
 
   return (
     <div
@@ -177,17 +224,15 @@ export const LiquidGlassPanel: React.FC<{
         borderRadius,
         overflow: "hidden",
         background: resolvedTint,
-        backdropFilter: `blur(${blurPx}px) saturate(${saturate}) url(#${filterId})`,
-        WebkitBackdropFilter: `blur(${blurPx}px) saturate(${saturate})`,
-        boxShadow: dark
-          ? "0 24px 56px rgba(0, 0, 0, 0.42), inset 0 1px 0 rgba(255,255,255,0.42), inset 0 -1px 0 rgba(255,255,255,0.08)"
-          : "0 22px 48px rgba(15, 23, 42, 0.14), inset 0 1.5px 1px rgba(255,255,255,0.88), inset 0 -1px 1px rgba(15,23,42,0.08)",
+        backdropFilter: `blur(${effectiveBlur}px) saturate(${effectiveSat}) url(#${filterId})`,
+        WebkitBackdropFilter: `blur(${effectiveBlur}px) saturate(${effectiveSat})`,
+        boxShadow,
         padding,
         transform: "translateZ(0)",
         ...style,
       }}
     >
-      {/* Hidden SVG optical refraction definition — unique sanitized ID prevents collisions */}
+      {/* Hidden SVG optical refraction + optional sRGB chromatic aberration dispersion */}
       <svg
         width="0"
         height="0"
@@ -205,11 +250,7 @@ export const LiquidGlassPanel: React.FC<{
           >
             {refractionMode === "bevel" ? (
               <>
-                <feImage
-                  href={bevelUri}
-                  preserveAspectRatio="none"
-                  result="bevelMap"
-                />
+                <feImage href={bevelUri} preserveAspectRatio="none" result="bevelMap" />
                 <feGaussianBlur in="bevelMap" stdDeviation="2.5" result="smoothMap" />
                 <feDisplacementMap
                   in="SourceGraphic"
@@ -217,6 +258,7 @@ export const LiquidGlassPanel: React.FC<{
                   scale={effectiveScale}
                   xChannelSelector="R"
                   yChannelSelector="G"
+                  result="refracted"
                 />
               </>
             ) : (
@@ -235,12 +277,65 @@ export const LiquidGlassPanel: React.FC<{
                   scale={effectiveScale}
                   xChannelSelector="R"
                   yChannelSelector="G"
+                  result="refracted"
                 />
+              </>
+            )}
+
+            {effectiveAberration >= 0.25 && (
+              <>
+                <feColorMatrix
+                  in="refracted"
+                  type="matrix"
+                  values="1 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 1 0"
+                  result="lgR"
+                />
+                <feOffset in="lgR" dx={(-effectiveAberration).toFixed(2)} dy={(-effectiveAberration * 0.45).toFixed(2)} result="lgRShift" />
+                <feColorMatrix
+                  in="refracted"
+                  type="matrix"
+                  values="0 0 0 0 0  0 1 0 0 0  0 0 0 0 0  0 0 0 1 0"
+                  result="lgG"
+                />
+                <feColorMatrix
+                  in="refracted"
+                  type="matrix"
+                  values="0 0 0 0 0  0 0 0 0 0  0 0 1 0 0  0 0 0 1 0"
+                  result="lgB"
+                />
+                <feOffset in="lgB" dx={effectiveAberration.toFixed(2)} dy={(effectiveAberration * 0.45).toFixed(2)} result="lgBShift" />
+                <feBlend in="lgG" in2="lgRShift" mode="screen" result="lgRG" />
+                <feBlend in="lgRG" in2="lgBShift" mode="screen" />
               </>
             )}
           </filter>
         </defs>
       </svg>
+
+      {/* Frosted Glassmorphism Micro-Crystal Scatter Overlay */}
+      {effectiveFrost > 0.04 && (
+        <div
+          style={{
+            position: "absolute",
+            inset: 0,
+            borderRadius: "inherit",
+            opacity: Number((0.05 + effectiveFrost * 0.14).toFixed(3)),
+            mixBlendMode: dark ? "screen" : "overlay",
+            pointerEvents: "none",
+            zIndex: 1,
+          }}
+        >
+          <svg width="100%" height="100%" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <defs>
+              <filter id={frostId} x="0%" y="0%" width="100%" height="100%" colorInterpolationFilters="sRGB">
+                <feTurbulence type="fractalNoise" baseFrequency="1.05" numOctaves={2} seed={9} stitchTiles="stitch" result="fn" />
+                <feColorMatrix type="saturate" values="0" in="fn" />
+              </filter>
+            </defs>
+            <rect width="100%" height="100%" filter={`url(#${frostId})`} />
+          </svg>
+        </div>
+      )}
 
       {/* Directional Specular Bevel Rim Mask */}
       <div
@@ -250,8 +345,8 @@ export const LiquidGlassPanel: React.FC<{
           borderRadius: "inherit",
           padding: 1.5,
           background: dark
-            ? `linear-gradient(${rimLightAngle}deg, rgba(255,255,255,0.62) 0%, rgba(255,255,255,0.08) 38%, rgba(255,255,255,0.02) 66%, rgba(255,255,255,0.28) 100%)`
-            : `linear-gradient(${rimLightAngle}deg, rgba(255,255,255,0.95) 0%, rgba(255,255,255,0.22) 42%, rgba(15,23,42,0.06) 72%, rgba(255,255,255,0.68) 100%)`,
+            ? `linear-gradient(${resolvedAngle}deg, rgba(255,255,255,0.68) 0%, rgba(255,255,255,0.10) 38%, rgba(255,255,255,0.02) 66%, rgba(255,255,255,0.32) 100%)`
+            : `linear-gradient(${resolvedAngle}deg, rgba(255,255,255,0.96) 0%, rgba(255,255,255,0.26) 42%, rgba(15,23,42,0.06) 72%, rgba(255,255,255,0.72) 100%)`,
           WebkitMask: "linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0)",
           WebkitMaskComposite: "xor",
           maskComposite: "exclude",
@@ -268,9 +363,9 @@ export const LiquidGlassPanel: React.FC<{
           left: "-12%",
           right: "-12%",
           height: "44%",
-          background: `linear-gradient(180deg, rgba(255,255,255,${dark ? 0.16 : 0.34}) 0%, rgba(255,255,255,0) 100%)`,
+          background: `linear-gradient(180deg, rgba(255,255,255,${dark ? 0.18 : 0.38}) 0%, rgba(255,255,255,0) 100%)`,
           pointerEvents: "none",
-          zIndex: 1,
+          zIndex: 2,
         }}
       />
 
@@ -281,11 +376,17 @@ export const LiquidGlassPanel: React.FC<{
             position: "absolute",
             inset: 0,
             borderRadius: "inherit",
-            boxShadow: `inset 1px 1px 0 rgba(255, 255, 255, ${prismOp.toFixed(2)}), inset -1.5px 0 6px rgba(125, 211, 252, ${(prismOp * 0.55).toFixed(2)}), inset 1.5px 0 6px rgba(254, 215, 170, ${(prismOp * 0.45).toFixed(2)})`,
+            boxShadow: `inset 1px 1px 0 rgba(255, 255, 255, ${prismOp.toFixed(2)}), inset -1.5px 0 7px rgba(125, 211, 252, ${(prismOp * 0.62).toFixed(2)}), inset 1.5px 0 7px rgba(254, 215, 170, ${(prismOp * 0.52).toFixed(2)})`,
             pointerEvents: "none",
             zIndex: 3,
           }}
         />
+      )}
+
+      {specularSweep && (
+        <div style={{ position: "absolute", inset: 0, borderRadius: "inherit", overflow: "hidden", zIndex: 3, pointerEvents: "none" }}>
+          <SpecularSweep startFrame={8} durationFrames={42} loopEveryFrames={120} opacity={dark ? 0.16 : 0.24} />
+        </div>
       )}
 
       <div style={{ position: "relative", zIndex: 4 }}>{children}</div>
@@ -712,9 +813,9 @@ export const DollyZoomStage: React.FC<{
 };
 
 /**
- * Velocity-Aware Crash / Punch Zoom targeting an exact UI point `(originX%, originY%)`.
- * Motion blur & optional subtle chromatic split scale automatically with frame-to-frame
- * velocity — so fast zooms feel silky & physical, and resting frames stay razor-sharp.
+ * Velocity-Aware Crash / Punch Zoom targeting an exact UI point `(originX%, originY%)`
+ * with subtle anticipation curve, velocity-linked motion blur, optional chromatic split,
+ * and automatic SFX sync (`fast_whoosh.mp3` + settle pop).
  */
 export const CrashZoomStage: React.FC<{
   startFrame?: number;
@@ -727,29 +828,49 @@ export const CrashZoomStage: React.FC<{
   motionBlurGain?: number;
   /** Subtle chromatic split strictly at peak zoom velocity (0 disables). */
   chromaticGain?: number;
+  /** Subtle physical pull-back anticipation before surge (default true). */
+  smoothAnticipation?: boolean;
+  /** Automatically sync zoom whoosh SFX (`fast_whoosh.mp3`). */
+  withSfx?: boolean;
+  sfxVolume?: number;
   children: React.ReactNode;
 }> = ({
   startFrame = 0,
-  durationFrames = 22,
+  durationFrames = 24,
   fromScale = 1,
   toScale = 1.65,
   originX = "50%",
   originY = "50%",
   motionBlurGain = 1.0,
   chromaticGain = 0,
+  smoothAnticipation = true,
+  withSfx = true,
+  sfxVolume,
   children,
 }) => {
   const frame = useCurrentFrame();
-  const sampleScale = (f: number) =>
-    interpolate(f - startFrame, [0, durationFrames], [fromScale, toScale], {
+  const isZoomIn = toScale >= fromScale;
+  const sampleScale = (f: number) => {
+    const p = interpolate(f - startFrame, [0, durationFrames], [0, 1], {
       extrapolateLeft: "clamp",
       extrapolateRight: "clamp",
-      easing: Easing.bezier(0.76, 0, 0.24, 1),
     });
+    if (!smoothAnticipation) {
+      const eased = Easing.bezier(0.76, 0, 0.24, 1)(p);
+      return interpolate(eased, [0, 1], [fromScale, toScale]);
+    }
+    const delta = toScale - fromScale;
+    return interpolate(
+      p,
+      [0, 0.14, 0.56, 1],
+      [fromScale, fromScale - delta * 0.04, toScale + delta * 0.025, toScale],
+      { easing: Easing.bezier(0.32, 0, 0.2, 1) }
+    );
+  };
 
   const sNow = sampleScale(frame);
   const sPrev = sampleScale(frame - 1);
-  const vel = Math.abs(sNow - sPrev); // e.g., 0 at rest, 0.08..0.14 at peak whip
+  const vel = Math.abs(sNow - sPrev); // 0 at rest, ~0.08..0.14 at peak whip
   const blurPx = Math.min(8, vel * 52 * motionBlurGain);
   const chromaPx = Math.min(6, vel * 34 * chromaticGain);
 
@@ -765,17 +886,135 @@ export const CrashZoomStage: React.FC<{
     </AbsoluteFill>
   );
 
-  return chromaticGain > 0 ? (
-    <ChromaticAberrationStage amount={chromaPx} angleDeg={0}>
-      {inner}
-    </ChromaticAberrationStage>
-  ) : (
-    inner
+  const stage =
+    chromaticGain > 0 ? (
+      <ChromaticAberrationStage amount={chromaPx} angleDeg={0}>
+        {inner}
+      </ChromaticAberrationStage>
+    ) : (
+      inner
+    );
+
+  return (
+    <>
+      {withSfx && (
+        <ZoomSfx
+          at={startFrame + Math.round(durationFrames * 0.22)}
+          mode={isZoomIn ? "crash" : "out"}
+          volume={sfxVolume}
+          lockAtFrame={startFrame + durationFrames - 2}
+        />
+      )}
+      {stage}
+    </>
+  );
+};
+
+export interface ZoomKeyframe {
+  frame: number;
+  scale: number;
+  panX?: number;
+  panY?: number;
+  rotateZ?: number;
+}
+
+/**
+ * Multi-Keyframe Smooth Zoom-In / Zoom-Out Camera with velocity-linked optical blur,
+ * optional pan/tilt, and synchronized directional Zoom SFX.
+ */
+export const SmoothKeyframedZoom: React.FC<{
+  keyframes: ZoomKeyframe[];
+  originX?: string;
+  originY?: string;
+  motionBlurGain?: number;
+  chromaticGain?: number;
+  /** Automatically trigger Zoom-In / Zoom-Out SFX on scale transitions. */
+  withSfx?: boolean;
+  sfxVolume?: number;
+  children: React.ReactNode;
+}> = ({
+  keyframes,
+  originX = "50%",
+  originY = "50%",
+  motionBlurGain = 1.0,
+  chromaticGain = 0.35,
+  withSfx = true,
+  sfxVolume,
+  children,
+}) => {
+  const frame = useCurrentFrame();
+  const sorted = useMemo(() => [...keyframes].sort((a, b) => a.frame - b.frame), [keyframes]);
+
+  const sample = (f: number, getter: (k: ZoomKeyframe) => number | undefined, fallback: number) => {
+    if (sorted.length === 0) return fallback;
+    if (sorted.length === 1) return getter(sorted[0]) ?? fallback;
+    return interpolate(
+      f,
+      sorted.map((k) => k.frame),
+      sorted.map((k) => getter(k) ?? fallback),
+      { extrapolateLeft: "clamp", extrapolateRight: "clamp", easing: Easing.bezier(0.37, 0, 0.22, 1) }
+    );
+  };
+
+  const sNow = sample(frame, (k) => k.scale, 1);
+  const sPrev = sample(frame - 1, (k) => k.scale, 1);
+  const panX = sample(frame, (k) => k.panX, 0);
+  const panY = sample(frame, (k) => k.panY, 0);
+  const rotZ = sample(frame, (k) => k.rotateZ, 0);
+
+  const vel = Math.abs(sNow - sPrev);
+  const blurPx = Math.min(9, vel * 64 * motionBlurGain);
+  const chromaPx = Math.min(5, vel * 38 * chromaticGain);
+
+  const sfxCues = useMemo(() => {
+    if (!withSfx || sorted.length < 2) return [];
+    const cues: { at: number; mode: "in" | "out"; lockAt: number }[] = [];
+    for (let i = 0; i < sorted.length - 1; i++) {
+      const a = sorted[i];
+      const b = sorted[i + 1];
+      const delta = b.scale - a.scale;
+      if (Math.abs(delta) >= 0.14 && b.frame - a.frame >= 6) {
+        cues.push({
+          at: a.frame + Math.round((b.frame - a.frame) * 0.24),
+          mode: delta > 0 ? "in" : "out",
+          lockAt: b.frame - 2,
+        });
+      }
+    }
+    return cues;
+  }, [sorted, withSfx]);
+
+  const inner = (
+    <AbsoluteFill
+      style={{
+        transform: `translate(${panX.toFixed(1)}px, ${panY.toFixed(1)}px) rotate(${rotZ.toFixed(2)}deg) scale(${sNow.toFixed(4)})`,
+        transformOrigin: `${originX} ${originY}`,
+        filter: blurPx > 0.25 ? `blur(${blurPx.toFixed(2)}px)` : undefined,
+      }}
+    >
+      {children}
+    </AbsoluteFill>
+  );
+
+  return (
+    <>
+      {sfxCues.map((c, idx) => (
+        <ZoomSfx key={idx} at={c.at} mode={c.mode} volume={sfxVolume} lockAtFrame={c.lockAt} />
+      ))}
+      {chromaticGain > 0 ? (
+        <ChromaticAberrationStage amount={chromaPx} angleDeg={0}>
+          {inner}
+        </ChromaticAberrationStage>
+      ) : (
+        inner
+      )}
+    </>
   );
 };
 
 /**
- * Portal Zoom-Through Transition: dive straight through a button/card/lens into the next beat.
+ * Portal Zoom-Through Transition: dive straight through a button/card/lens into the next beat,
+ * with synced portal dive / zoom-out SFX.
  */
 export const ZoomThroughPortal: React.FC<{
   mode: "exitDive" | "enterRise";
@@ -783,8 +1022,10 @@ export const ZoomThroughPortal: React.FC<{
   durationFrames?: number;
   originX?: string;
   originY?: string;
+  withSfx?: boolean;
+  sfxVolume?: number;
   children: React.ReactNode;
-}> = ({ mode, startFrame = 0, durationFrames = 20, originX = "50%", originY = "50%", children }) => {
+}> = ({ mode, startFrame = 0, durationFrames = 20, originX = "50%", originY = "50%", withSfx = true, sfxVolume, children }) => {
   const frame = useCurrentFrame();
   const p = interpolate(frame - startFrame, [0, durationFrames], [0, 1], {
     extrapolateLeft: "clamp",
@@ -799,15 +1040,24 @@ export const ZoomThroughPortal: React.FC<{
       : interpolate(p, [0, 0.35], [0, 1], { extrapolateRight: "clamp" });
 
   return (
-    <AbsoluteFill
-      style={{
-        transform: `scale(${scale.toFixed(4)})`,
-        transformOrigin: `${originX} ${originY}`,
-        filter: blur > 0.3 ? `blur(${blur.toFixed(1)}px)` : undefined,
-        opacity,
-      }}
-    >
-      {children}
-    </AbsoluteFill>
+    <>
+      {withSfx && (
+        <ZoomSfx
+          at={startFrame + Math.round(durationFrames * 0.2)}
+          mode={mode === "exitDive" ? "portal" : "out"}
+          volume={sfxVolume}
+        />
+      )}
+      <AbsoluteFill
+        style={{
+          transform: `scale(${scale.toFixed(4)})`,
+          transformOrigin: `${originX} ${originY}`,
+          filter: blur > 0.3 ? `blur(${blur.toFixed(1)}px)` : undefined,
+          opacity,
+        }}
+      >
+        {children}
+      </AbsoluteFill>
+    </>
   );
 };

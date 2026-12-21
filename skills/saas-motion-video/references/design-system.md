@@ -31,6 +31,10 @@ Rotate stage moods rhythmically across the storyboard using `StageGradients.tsx`
 - **Hue-Specific Presets (ONLY when matching the real brand):** `cobaltStripes` / `horizonBlue` / `sapphire` (blue brands), `aqua` (teal/emerald brands), `champagne` (warm neutral brands).
 - **Opt-In Purple ONLY (`violetVignette` / `lavender`):** STRICTLY forbidden unless violet/purple is an official color in the target brand's palette.
 - **Optional Single Texture:** Pass `texture="filmGrain"` / `"paperStock"` / `"architecturalGrid"` / `"halftoneDots"` at `0.03–0.07` opacity only when tactility or banding control adds polish (see [`optics-glass-textures.md`](./optics-glass-textures.md)).
+- **Coherent Lighting & Grounded Shadows (`LightingAndShadows.tsx`):**
+  - Keep one consistent light source per scene (`lightFrom="top-left"` 135° default) on `StageGradient` (`lighting="soft" | "dramatic"`), `BevelPhone3D`, `BevelLaptop3D`, `TiltedSheet3D`, and `LiquidGlassPanel`.
+  - Apply 3-tier layered shadows (`buildLayeredShadow`) and `GroundedContactShadow` wherever 3D mockups, floating sheets, or glass cards sit above the stage — and **zero shadows** on flat headline typography.
+  - On dark stages (`graphite`, `deepCharcoal`, `obsidian`), add `RimLightHalo` behind hero hardware or floating UI so dark edges separate crisply from the backdrop.
 
 ## 4. Real Product Assets, Logos & Selective 3D Elements
 
