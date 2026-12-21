@@ -1,13 +1,33 @@
-# SaaS Motion Video Skill (`saas-motion-video`)
+<p align="center">
+  <img src="./docs/demo/logo.png" alt="SaaS Motion Video Skill Logo — Apple-style 60fps Remotion Motion Graphics" width="140" />
+</p>
 
-[![Agent Skills Compatible](https://img.shields.io/badge/Agent_Skills-Compatible-0D9488?style=flat-square)](https://agentskills.io)
-[![Remotion 60fps](https://img.shields.io/badge/Remotion-60fps_Motion_Graphics-2563EB?style=flat-square)](https://www.remotion.dev)
-[![Claude Code & Codex](https://img.shields.io/badge/Claude_Code_|_Codex_|_Copilot_|_Antigravity-Supported-111827?style=flat-square)](https://github.com/rahulloyal/saas-motion-video-skill)
-[![License: MIT](https://img.shields.io/badge/License-MIT-F59E0B?style=flat-square)](./LICENSE)
+<h1 align="center">SaaS Motion Video Skill (<code>saas-motion-video</code>)</h1>
+
+<p align="center">
+  <a href="https://agentskills.io"><img src="https://img.shields.io/badge/Agent_Skills-Compatible-0D9488?style=flat-square" alt="Agent Skills Compatible" /></a>
+  <a href="https://www.remotion.dev"><img src="https://img.shields.io/badge/Remotion-60fps_Motion_Graphics-2563EB?style=flat-square" alt="Remotion 60fps" /></a>
+  <a href="https://github.com/rahulloyal/saas-motion-video-skill"><img src="https://img.shields.io/badge/Claude_Code_|_Codex_|_Copilot_|_Antigravity-Supported-111827?style=flat-square" alt="Supported Agents" /></a>
+  <a href="./LICENSE"><img src="https://img.shields.io/badge/License-MIT-F59E0B?style=flat-square" alt="MIT License" /></a>
+</p>
 
 **An open-source AI Agent Skill for generating Apple-style and Framer-Motion `60fps` SaaS promo videos, Product Hunt launch films, and `9:16` Instagram Reels in Remotion.**
 
 Give **Claude Code**, **OpenAI Codex**, **GitHub Copilot**, **Cursor**, or **Antigravity** this skill to turn any product URL, app screenshots, or screen recordings into broadcast-ready motion-graphics videos—complete with **automated web brand scraping**, **real 3D beveled iPhone & laptop mockups**, **authentic interactive UI flows**, **free Hindi & English studio voiceovers**, **beat-drop music syncing**, and **`27` curated UI/motion SFX**.
+
+---
+
+## Demo Video (Rendered at 1080p 60fps)
+
+<p align="center">
+  <a href="https://github.com/rahulloyal/saas-motion-video-skill/blob/main/docs/demo/Folio_Light_Promo_16x9.mp4">
+    <img src="./docs/demo/demo_preview.gif" alt="60fps Apple-style SaaS promo video demo rendered with saas-motion-video Remotion skill" width="100%" />
+  </a>
+</p>
+
+<p align="center">
+  <strong><a href="./docs/demo/Folio_Light_Promo_16x9.mp4">Watch Full 1080p 60fps Demo With Audio (Folio_Light_Promo_16x9.mp4)</a></strong>
+</p>
 
 ---
 
@@ -97,6 +117,7 @@ saas-motion-video-skill/
 ├── AGENTS.md                 # Shared agent contract
 ├── CLAUDE.md                 # Claude Code entry pointer
 ├── LICENSE                   # MIT License
+├── docs/demo/                # Repo badge logo, animated GIF preview & 1080p demo MP4
 └── skills/saas-motion-video/
     ├── SKILL.md
     ├── references/
