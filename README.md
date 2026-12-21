@@ -1,4 +1,4 @@
-# Cloud Video Editing Skill (`saas-motion-video`)
+# SaaS Motion Video Skill (`saas-motion-video`)
 
 A cross-agent skill for producing **Apple-style and Framer-Motion 60fps SaaS motion-graphics videos & Instagram Reels (`9:16` and `16:9`)** using **Remotion**, **real web-scraped brand assets**, **3D beveled mockups**, **authentic interactive product UI flows**, **selective Apple 3D emojis**, **multi-stop gradients**, **free ElevenLabs-grade Hindi & English VO mastering**, and **beat-drop synced sound design**.
 
@@ -20,13 +20,13 @@ Compatible with **Claude Code**, **OpenAI Codex**, **GitHub Copilot**, **Cursor*
 
 ### Claude Code (Desktop / VS Code / Terminal)
 ```text
-/plugin marketplace add rahulloyal/Cloud-Video-Editing-Skill
-/plugin install saas-motion-video@cloud-video-editing-skill
+/plugin marketplace add rahulloyal/saas-motion-video-skill
+/plugin install saas-motion-video@saas-motion-video-skill
 ```
 
 ### Codex / Copilot / Cursor / Local Agent Skills CLI
 ```bash
-npx skills add rahulloyal/Cloud-Video-Editing-Skill -g
+npx skills add rahulloyal/saas-motion-video-skill -g
 ```
 
 ### Antigravity
@@ -37,7 +37,7 @@ Copy `skills/saas-motion-video/` into `.agents/skills/saas-motion-video/` (works
 ## Repository Layout
 
 ```text
-Cloud-Video-Editing-Skill/
+saas-motion-video-skill/
 ├── .claude-plugin/           # Claude Code plugin & marketplace manifests
 ├── .codex-plugin/            # Codex plugin manifest
 ├── .agents/                  # Cross-agent marketplace manifest

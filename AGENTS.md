@@ -13,6 +13,6 @@ Cross-agent skill repository for producing studio-grade **SaaS Motion-Graphics V
 
 ## Rules for Contributors & Agents
 
-- Keep `skills/saas-motion-video/` completely self-contained so `npx skills add rahulloyal/Cloud-Video-Editing-Skill` copies everything cleanly as one unit.
+- Keep `skills/saas-motion-video/` completely self-contained so `npx skills add rahulloyal/saas-motion-video-skill` copies everything cleanly as one unit.
 - Use harness-agnostic path resolution (`SKILL_DIR` relative to the `SKILL.md` just read); never reference `${CLAUDE_SKILL_DIR}`.
 - Enforce strict anti-AI-slop design rules: max 2 fonts, focused 2-accent color system, no `"AI"` badges, no unnecessary text containers, controlled shake/blur, and verified keyframe stills before full MP4 renders.

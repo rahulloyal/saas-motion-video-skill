@@ -1,5 +1,5 @@
 {
-  "name": "cloud-video-editing-skill",
+  "name": "saas-motion-video-skill",
   "metadata": {
     "description": "SaaS motion-graphics video editing skill for Claude Code, Codex, Copilot, Cursor, and Antigravity."
   },
@@ -15,7 +15,7 @@
       },
       "source": "./",
       "category": "productivity",
-      "homepage": "https://github.com/rahulloyal/Cloud-Video-Editing-Skill"
+      "homepage": "https://github.com/rahulloyal/saas-motion-video-skill"
     }
   ]
 }

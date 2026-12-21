@@ -1,5 +1,5 @@
 {
-  "name": "cloud-video-editing-skill",
+  "name": "saas-motion-video-skill",
   "interface": {
     "displayName": "saas-motion-video"
   },
@@ -8,7 +8,7 @@
       "name": "saas-motion-video",
       "source": {
         "source": "url",
-        "url": "https://github.com/rahulloyal/Cloud-Video-Editing-Skill.git"
+        "url": "https://github.com/rahulloyal/saas-motion-video-skill.git"
       },
       "policy": {
         "installation": "AVAILABLE",

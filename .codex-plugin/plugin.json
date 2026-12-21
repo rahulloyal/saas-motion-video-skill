@@ -5,8 +5,8 @@
   "author": {
     "name": "Rahul Loyal"
   },
-  "homepage": "https://github.com/rahulloyal/Cloud-Video-Editing-Skill",
-  "repository": "https://github.com/rahulloyal/Cloud-Video-Editing-Skill",
+  "homepage": "https://github.com/rahulloyal/saas-motion-video-skill",
+  "repository": "https://github.com/rahulloyal/saas-motion-video-skill",
   "license": "MIT",
   "keywords": [
     "video-editing",
@@ -29,7 +29,7 @@
       "Interactive",
       "Write"
     ],
-    "websiteURL": "https://github.com/rahulloyal/Cloud-Video-Editing-Skill",
+    "websiteURL": "https://github.com/rahulloyal/saas-motion-video-skill",
     "defaultPrompt": [
       "Use saas-motion-video to build a 45s 9:16 Hindi Reels ad for my app using screenshots in ./screens",
       "Write a point-to-point ElevenLabs Hindi voiceover script and plan a 60fps Apple-style launch video",
