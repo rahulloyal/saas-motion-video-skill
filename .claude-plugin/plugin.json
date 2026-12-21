@@ -1,7 +1,7 @@
 {
   "name": "saas-motion-video",
-  "version": "1.2.0",
-  "description": "Senior-designer SaaS motion-graphics skill for Remotion: Apple-style 60fps animations, real 3D device mockups, curated Apple 3D emojis, multi-stop mesh gradients, controlled optical shake/blur, ElevenLabs-grade Hindi & English VO EQ, beat-drop syncing, and strict anti-AI-slop rules.",
+  "version": "1.3.0",
+  "description": "Senior-designer SaaS motion-graphics skill for Remotion: Apple-style 60fps animations, brand-locked 60-30-10 design psychology (zero micro-label clutter, zero uninvited pink/purple gradients), selective 3D perspective camera rig, Liquid Glass refraction, sRGB chromatic aberration & blur, radial fisheye, dolly/crash zooms, 8 procedural textures, ElevenLabs-grade VO EQ, and beat-drop syncing.",
   "author": {
     "name": "Rahul Loyal"
   },
