@@ -95,7 +95,8 @@ export const StreamingPromptBar: React.FC<{
 };
 
 /**
- * Authentic Brand Thinking / Reasoning Shimmer (rotates real brand mark + shimmering lines).
+ * Authentic Brand Thinking / Reasoning Shimmer (rotates real brand mark + tonal shimmering lines).
+ * Pass `accentGradient` built strictly from the scraped brand palette — avoids default purple/pink slop.
  */
 export const ThinkingShimmer: React.FC<{
   label?: string;
@@ -106,7 +107,7 @@ export const ThinkingShimmer: React.FC<{
 }> = ({
   label = "Thinking...",
   logoSrc,
-  accentGradient = "linear-gradient(90deg, #4285F4, #9B72CB, #D96570)",
+  accentGradient = "linear-gradient(90deg, #1E293B, #64748B, #1E293B)",
   dark = false,
   fontFamily = DEFAULT_FONT_STACK,
 }) => {

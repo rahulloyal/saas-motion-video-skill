@@ -1,15 +1,19 @@
 import React from "react";
 import { AbsoluteFill, Easing, interpolate, spring, useCurrentFrame, useVideoConfig } from "remotion";
+import { ChromaticAberrationStage } from "./OpticsAndGlass";
 
 /**
- * Smooth directional Zoom-In / Zoom-Out Whip with optical motion blur (pair with fast_whoosh / whip SFX).
+ * Smooth directional Zoom-In / Zoom-Out Whip with optical motion blur
+ * and optional velocity-linked chromatic fringe (pair with fast_whoosh / whip SFX).
  */
 export const ZoomWhipTransition: React.FC<{
   mode: "in" | "out";
   startFrame?: number;
   durationFrames?: number;
+  /** Optional peak RGB aberration in px at max whip blur (0 = clean zoom whip). */
+  chromaticPeak?: number;
   children: React.ReactNode;
-}> = ({ mode, startFrame = 0, durationFrames = 18, children }) => {
+}> = ({ mode, startFrame = 0, durationFrames = 18, chromaticPeak = 0, children }) => {
   const frame = useCurrentFrame();
   const p = interpolate(frame - startFrame, [0, durationFrames], [0, 1], {
     extrapolateLeft: "clamp",
@@ -19,9 +23,10 @@ export const ZoomWhipTransition: React.FC<{
 
   const scale = mode === "in" ? interpolate(p, [0, 1], [1.26, 1.0]) : interpolate(p, [0, 1], [1.0, 0.86]);
   const blur = mode === "in" ? interpolate(p, [0, 0.5, 1], [10, 2, 0]) : interpolate(p, [0, 0.5, 1], [0, 3, 10]);
+  const chroma = mode === "in" ? interpolate(p, [0, 0.45, 1], [chromaticPeak, chromaticPeak * 0.35, 0]) : interpolate(p, [0, 0.55, 1], [0, chromaticPeak * 0.35, chromaticPeak]);
   const opacity = mode === "in" ? interpolate(p, [0, 0.35], [0, 1], { extrapolateRight: "clamp" }) : interpolate(p, [0.55, 1], [1, 0], { extrapolateLeft: "clamp" });
 
-  return (
+  const inner = (
     <AbsoluteFill
       style={{
         transform: `scale(${scale.toFixed(4)})`,
@@ -31,6 +36,14 @@ export const ZoomWhipTransition: React.FC<{
     >
       {children}
     </AbsoluteFill>
+  );
+
+  return chromaticPeak > 0.2 ? (
+    <ChromaticAberrationStage amount={chroma} blurAmount={Math.min(2.5, chroma * 0.35)} angleDeg={0}>
+      {inner}
+    </ChromaticAberrationStage>
+  ) : (
+    inner
   );
 };
 
@@ -145,26 +158,21 @@ export const SubtleGlitchSlice: React.FC<{
   const chroma = Math.max(2, intensity * 0.55);
 
   return (
-    <AbsoluteFill>
-      <AbsoluteFill style={{ transform: `translateX(${jitterX.toFixed(1)}px)` }}>{children}</AbsoluteFill>
-      <AbsoluteFill
-        style={{
-          clipPath: `inset(${(dt * 11) % 65}% 0 ${(30 + dt * 7) % 50}% 0)`,
-          transform: `translateX(${(-jitterX * 1.4).toFixed(1)}px)`,
-          filter: "hue-rotate(18deg)",
-          opacity: 0.72,
-          pointerEvents: "none",
-        }}
-      >
-        {children}
+    <ChromaticAberrationStage amount={chroma} blurAmount={Math.min(2, chroma * 0.3)} angleDeg={0}>
+      <AbsoluteFill>
+        <AbsoluteFill style={{ transform: `translateX(${jitterX.toFixed(1)}px)` }}>{children}</AbsoluteFill>
+        <AbsoluteFill
+          style={{
+            clipPath: `inset(${(dt * 11) % 65}% 0 ${(30 + dt * 7) % 50}% 0)`,
+            transform: `translateX(${(-jitterX * 1.4).toFixed(1)}px)`,
+            opacity: 0.72,
+            pointerEvents: "none",
+          }}
+        >
+          {children}
+        </AbsoluteFill>
       </AbsoluteFill>
-      <AbsoluteFill
-        style={{
-          boxShadow: `inset ${chroma}px 0 18px rgba(239,68,68,0.35), inset -${chroma}px 0 18px rgba(56,189,248,0.35)`,
-          pointerEvents: "none",
-        }}
-      />
-    </AbsoluteFill>
+    </ChromaticAberrationStage>
   );
 };
 

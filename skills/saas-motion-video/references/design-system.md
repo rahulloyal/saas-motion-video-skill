@@ -1,31 +1,36 @@
 # Senior Visual Design System
 
-Good motion graphics look effortless because typography, spatial rhythm, color restraint, and product clarity work together.
+Good motion graphics look effortless because typography, spatial rhythm, color restraint, design psychology, and product clarity work together.
 
-## 1. Anti-AI-Slop & Smart Mockup Restraint (Mandatory)
+> Also read [`design-psychology.md`](./design-psychology.md) for Gestalt grouping, Hick's/Von Restorff laws, 60-30-10 hierarchy, and negative-space rules.
+
+## 1. Anti-AI-Slop, Zero Micro-Label & Smart Mockup Restraint (Mandatory)
 
 - **No "AI" tags or buzzwords** anywhere in UI overlays, pills, or captions unless the real product UI explicitly contains them.
+- **Zero Tiny Eyebrow Pills / Micro-Explanations:** Do **NOT** float tiny uppercase badges (`[ FEATURE 01 ]`, `[ LIVE SYNC ]`, `[ SMART ENGINE ]`), filler sub-captions, or decorative glass-box tags above headlines or cards. If deleting a small label keeps the frame clear, delete it.
+- **Zero Uninvited Pink / Purple Gradients:** NEVER use pink, purple, violet, lavender, or magenta gradients unless those exact colors exist in the scraped `brand_manifest.json`! Default strictly to clean neutrals (`cleanBokeh`, `studioLight`, `warmStone`, `graphite`, `deepCharcoal`) or `brandColors={{ primary, secondary, isDark }}`.
+- **60-30-10 Color Discipline (No Random Color Drift):** Lock **60%** neutral surface, **30%** structural secondary tone, **10%** primary brand accent (optional secondary brand accent strictly for state contrast). Never invent extra colors mid-video.
 - **Smart Mockup Restraint (`<= 25–35%` scenes max):**
   - Do **NOT** wrap every scene inside a phone or laptop bezel.
   - Use full hardware mockups (`BevelPhone3D`, `BevelLaptop3D`) **ONLY** when hardware context truly matters (e.g., Android <-> Windows transfer, physical 90° phone rotation, or mobile app overview).
-  - For all other beats, use **Reference Patterns**: full-canvas kinetic typography, `InlinePillHeadline` (UI badges embedded straight inside the sentence), `TiltedSheet3D` (macro floating tilted UI sheet without keyboard/bezel chrome), `FocusBracketReveal`, and spatial card grids.
-- **No unnecessary headline boxes:** Set headlines directly on the atmospheric stage; reserve cards exclusively for real product UI, workflow nodes, and interactive states.
-- **No rainbow palettes:** Pick **1 primary brand accent** + **1 secondary accent** pulled directly from `scrape_brand_assets.py` (`brand_manifest.json`).
+  - For all other beats, use **Reference Patterns**: full-canvas kinetic typography, `InlinePillHeadline`, `TiltedSheet3D` (macro floating tilted UI sheet without bezel chrome), `FocusBracketReveal`, and spatial card grids.
+- **No unnecessary headline boxes:** Set headlines directly on the atmospheric stage; reserve cards and `LiquidGlassPanel` strictly for real product UI, floating interactive overlays, and rich-backdrop glass surfaces.
+- **Purposeful Negative Space (`35–50%`):** Leave breathing room around the single focal point per beat — never crowd corners with fake sparkles, dots, or status chips.
 
 ## 2. Typography Discipline & Scale Contrast (Max 2 Fonts)
 
 1. **Primary Sans (`SF Pro Display` / `Inter` / Scraped Brand Font):** Crisp grotesque for headlines, inline pill sentences, and UI labels (`letterSpacing: -0.04em`).
 2. **Optional Secondary Display (`Creato Display` / Geometric):** Reserved strictly for oversized numerals (`>= 96px`) or rotary dial figures.
-- **Dynamic Size Rhythm:** Alternate scale aggressively between beats (`28–34px` setup kicker -> `104–134px` metric/number -> `54–74px` inline pill action -> `38px` subline) rather than repeating the same mid-size title every cut.
+- **Dynamic Size Rhythm (`>= 1.5x` ratio between tiers):** Alternate scale cleanly between beats (`28–34px` concise setup -> `104–134px` metric/number -> `54–74px` inline pill action -> `38px` subline) rather than repeating the same mid-size title every cut.
 
-## 3. Dynamic Stage Progression (Avoid Static Backgrounds)
+## 3. Dynamic Stage Progression (Brand-Locked First)
 
-Rotate stage moods rhythmically across the storyboard using `StageGradients.tsx` presets:
-- **Crisp Bokeh Light (`cleanBokeh`):** Ultra-clean bright `#FFFFFF` with soft subtle corner radial washes.
-- **Vertical Cobalt Light Stripes (`cobaltStripes`):** Soft blurred vertical light bars behind tilted UI sheets and cursor zooms.
-- **Split Horizon (`horizonBlue`):** Clean bright top canvas meeting a bold solid accent lower horizon for metric/dashboard contrast.
-- **Dramatic Vignette Cut (`violetVignette` / `obsidian`):** Momentary deep dark-accent vignette framing a bright tilted sheet or shockwave app icon reveal, then snapping back cleanly to crisp light.
-- **Atmospheric Mesh (`champagne`, `sapphire`, `aqua`, `lavender`, `alabaster`):** Soft drifting 3-orb gradients. Never apply cheap saturated neon borders around text.
+Rotate stage moods rhythmically across the storyboard using `StageGradients.tsx` presets while staying strictly inside the scraped brand palette:
+- **Neutral Studio Defaults (Safe for Any Brand):** `cleanBokeh`, `studioLight`, `warmStone`, `alabaster`, `graphite`, `deepCharcoal`, `obsidian`, `midnightSlate`.
+- **Brand-Parameterized Stage (`brandColors={{ primary, secondary, isDark }}`):** Automatically builds tonal, non-rainbow ambient washes straight from `brand_manifest.json`.
+- **Hue-Specific Presets (ONLY when matching the real brand):** `cobaltStripes` / `horizonBlue` / `sapphire` (blue brands), `aqua` (teal/emerald brands), `champagne` (warm neutral brands).
+- **Opt-In Purple ONLY (`violetVignette` / `lavender`):** STRICTLY forbidden unless violet/purple is an official color in the target brand's palette.
+- **Optional Single Texture:** Pass `texture="filmGrain"` / `"paperStock"` / `"architecturalGrid"` / `"halftoneDots"` at `0.03–0.07` opacity only when tactility or banding control adds polish (see [`optics-glass-textures.md`](./optics-glass-textures.md)).
 
 ## 4. Real Product Assets, Logos & Selective 3D Elements
 

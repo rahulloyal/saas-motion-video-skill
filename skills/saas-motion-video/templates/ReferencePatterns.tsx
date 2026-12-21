@@ -176,7 +176,8 @@ export const FocusBracketReveal: React.FC<{
 
 /**
  * Pattern from Reference 3 (Zelios):
- * Perspective-tilted 3D UI browser/app sheet with shallow DOF shadow & subtle perimeter rim glow
+ * Perspective-tilted 3D UI browser/app sheet with shallow DOF shadow, optional extruded 3D slab edge,
+ * and subtle neutral perimeter rim (pass scraped brand color to `rimColor` when desired — zero default purple glow)
  * WITHOUT wrapping the interface inside a bulky laptop/phone hardware frame.
  */
 export const TiltedSheet3D: React.FC<{
@@ -187,6 +188,9 @@ export const TiltedSheet3D: React.FC<{
   rotateZ?: number;
   scale?: number;
   rimColor?: string;
+  /** Optional subtle physical slab depth in px (0 = thin glass sheet, 6–14 = tactile 3D card). */
+  depthThickness?: number;
+  depthColor?: string;
   children: React.ReactNode;
 }> = ({
   width = 860,
@@ -195,25 +199,49 @@ export const TiltedSheet3D: React.FC<{
   rotateY = -10,
   rotateZ = -2,
   scale = 1,
-  rimColor = "rgba(139, 92, 246, 0.36)",
+  rimColor = "rgba(15, 23, 42, 0.14)",
+  depthThickness = 0,
+  depthColor = "#CBD5E1",
   children,
 }) => (
   <div
     style={{
+      position: "relative",
       width,
       height,
-      borderRadius: 26,
-      background: "#FFFFFF",
-      border: "1.5px solid rgba(255,255,255,0.92)",
-      boxShadow: `0 38px 86px rgba(15, 23, 42, 0.24), 0 0 36px ${rimColor}`,
-      overflow: "hidden",
       transform: `perspective(1600px) rotateX(${rotateX.toFixed(2)}deg) rotateY(${rotateY.toFixed(2)}deg) rotateZ(${rotateZ.toFixed(
         2
       )}deg) scale(${scale.toFixed(4)})`,
       transformStyle: "preserve-3d",
     }}
   >
-    {children}
+    {depthThickness > 0 && (
+      <div
+        style={{
+          position: "absolute",
+          inset: 0,
+          borderRadius: 26,
+          background: depthColor,
+          transform: `translateZ(-${depthThickness}px)`,
+          boxShadow: "0 44px 96px rgba(15, 23, 42, 0.24)",
+          pointerEvents: "none",
+        }}
+      />
+    )}
+    <div
+      style={{
+        position: "relative",
+        width: "100%",
+        height: "100%",
+        borderRadius: 26,
+        background: "#FFFFFF",
+        border: "1.5px solid rgba(255,255,255,0.92)",
+        boxShadow: `0 38px 86px rgba(15, 23, 42, 0.22), 0 0 32px ${rimColor}`,
+        overflow: "hidden",
+      }}
+    >
+      {children}
+    </div>
   </div>
 );
 
