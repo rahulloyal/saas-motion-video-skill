@@ -4,11 +4,11 @@ Cross-agent skill repository for producing studio-grade **SaaS Motion-Graphics V
 
 ## Structure
 
-- `skills/saas-motion-video/SKILL.md` — Canonical skill contract and 6-stage production workflow. Always read this first before editing or generating video code.
-- `skills/saas-motion-video/references/` — Focused design, scriptwriting, optical physics, and audio mastering manuals (loaded on demand via progressive disclosure).
-- `skills/saas-motion-video/scripts/` — Standalone stdlib Python utilities (`prepare_audio.py`, `fetch_apple_emojis.py`, `scaffold_video.py`).
-- `skills/saas-motion-video/templates/` — Reusable 60fps Remotion React/TypeScript primitives (`OpticalCamera.tsx`, `StageGradients.tsx`, `DeviceMockups3D.tsx`, `MotionPrimitives.tsx`, `Sfx.tsx`).
-- `skills/saas-motion-video/assets/sfx/` — Bundled UI and transition SFX pack.
+- `skills/saas-motion-video/SKILL.md` — Canonical skill contract and 7-stage production workflow. Always read this first before editing or generating video code.
+- `skills/saas-motion-video/references/` — Focused brand research/blueprinting, design, scriptwriting, motion physics, and audio mastering manuals (loaded on demand via progressive disclosure).
+- `skills/saas-motion-video/scripts/` — Standalone Python utilities (`scrape_brand_assets.py`, `generate_free_vo.py`, `prepare_audio.py`, `fetch_apple_emojis.py`, `scaffold_video.py`).
+- `skills/saas-motion-video/templates/` — Reusable 60fps Remotion React/TypeScript primitives (`OpticalCamera.tsx`, `StageGradients.tsx`, `DeviceMockups3D.tsx`, `MotionPrimitives.tsx`, `TransitionFX.tsx`, `KineticTypography.tsx`, `InteractiveUI.tsx`, `Sfx.tsx`).
+- `skills/saas-motion-video/assets/sfx/` — Bundled `27`-file UI, whoosh, swoosh, whip, glitch, swell, and impact SFX pack.
 - `.claude-plugin/`, `.codex-plugin/`, `.agents/` — Multi-agent plugin and marketplace manifests.
 
 ## Rules for Contributors & Agents

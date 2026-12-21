@@ -1,32 +1,34 @@
-# Apple-Style Motion & Optical Physics Guide
+# Framer-Grade Motion Physics, FX Variety & Choreography Guide
 
-Great motion feels weighted, crisp, and intentional—never jittery or over-blurred.
+Go far beyond simple shake. Combine **optical focus pulls, directional whip zooms, mask wipes, micro-glitch cuts, staggered kinetic typography, and authentic interactive UI motion** (`60fps`).
 
-## 1. Easing & Spring Constants (`60fps`)
+## 1. Spring & Easing Curves
 
-- **UI Card / Device Entrances:** `spring({ fps, config: { damping: 14, stiffness: 185, mass: 0.78 } })` — clean settle with zero cartoonish wobble.
-- **Tactile Icon / Emoji Pops:** `spring({ fps, config: { damping: 11, stiffness: 215, mass: 0.72 } })` — slight crisp overshoot.
-- **Typography Blur-In:** Combine `translateY: 36 -> 0px`, `opacity: 0 -> 1` (by `28%` progress), and `blur: 14px -> 0px` resolving cleanly by `70%` progress.
-- **Camera Drift / Breathing:** Continuous `Easing.bezier(0.25, 0.46, 0.45, 0.94)` zoom (`1.00 -> 1.035` or `1.04 -> 1.00`) across each scene so no frame ever feels frozen.
+- **Framer Smooth Settle:** `spring({ fps, config: { damping: 16, stiffness: 195, mass: 0.78 } })`
+- **Tactile Pop / Emoji:** `spring({ fps, config: { damping: 12, stiffness: 215, mass: 0.72 } })`
+- **Editorial Mask Clip:** `spring({ fps, config: { damping: 18, stiffness: 190, mass: 0.8 } })`
+- **Camera Drift:** `Easing.bezier(0.25, 0.46, 0.45, 0.94)` (`1.00 -> 1.035` gentle continuous zoom).
 
-## 2. Controlled Shake, Blur & Chromatic Budget
+## 2. FX Toolkit Beyond Shake (`TransitionFX.tsx` + `OpticalCamera.tsx`)
 
-Shake and blur exist solely to sell **cuts, beat drops, and physical snaps**. Overuse ruins readability.
+| Effect Component | Best Use Case | Paired SFX |
+| :--- | :--- | :--- |
+| **`ZoomWhipTransition`** | Scene entrances & energetic zoom-in / zoom-out cuts | `fast_whoosh.mp3`, `whip.wav`, `cine_whoosh_fast.mp3` |
+| **`RadialIrisWipe`** | Hook -> Product Reveal directly on musical bass drop | `geomorphism_boom.mp3`, `impact_drop.wav` |
+| **`MaskSlideReveal`** | Crisp editorial clip-path entrance for mockups & cards | `pixabay_swoosh.mp3`, `whoosh.wav` |
+| **`SubtleGlitchSlice`** | Short `6–8 frame` digital RGB slice on tech feature cuts | `pixabay_glitch_whoosh.mp3`, `laser_sweep.wav` |
+| **`AmbientBeamSweep`** | Diagonal studio glass sheen across brand cards & phones | `swell.wav` |
+| **`OpticalCamera`** | Controlled impact pulse (`strength: 6–18px`, `blur: 1.5–4.5px`, `chromatic: 2–8px`) | `thump.wav`, `big_impact.mp3` |
 
-| Pulse Type | `strength` (px) | `blur` (px) | `chromatic` (px) | `fisheye` | `duration` (frames) |
-| :--- | :--- | :--- | :--- | :--- | :--- |
-| **Scene Entry / Snap** | `6–10` | `1.0–2.0` | `2–4` | `0.12–0.22` | `10–14` |
-| **Feature Impact / Drop** | `12–18` | `2.5–4.5` | `5–9` | `0.30–0.50` | `12–16` |
-| **Major Hook -> Reveal Slam** | `18–26` | `4.0–6.0` | `8–14` | `0.50–0.80` | `14–18` |
+## 3. Kinetic Typography Scale & Motion (`KineticTypography.tsx`)
 
-- Always apply **exponential decay** (`Math.exp(-dt * 0.20)`) so effects vanish cleanly within `0.25s`.
-- Never place a high-blur pulse directly on the reveal of small text or brand logos.
+Never render every headline at the exact same static size:
+- **Dynamic Scale Contrast:** Pair `28–32px` muted kickers with oversized `96–132px` hero numbers/keywords and `36–42px` tight sublines (`EditorialScaleLockup`).
+- **Staggered Word Pops:** Use `WordByWordPop` (`staggerFrames: 4`) to animate key phrases word-by-word with selective enlarged emphasis words and blur-in settles (`11px -> 0px`).
+- **Strict Readability Rule:** Never stack heavy camera blur on top of small UI copy; resolve focus pulls within `12–16` frames.
 
-## 3. High-Craft Motion Patterns
+## 4. Product-Authentic Interactive Motion (`InteractiveUI.tsx`)
 
-1. **Radial Iris Morph Wipe (Drop Transition):** Expand an accent gradient circle from `scale(0)` to `scale(26)` over the last `28–34` frames of Scene 1, then shrink it out over the first `22–26` frames of Scene 2 so the drop cuts cleanly through color rather than hard-jumping.
-2. **Physical 90° Phone Rotation (Landscape / Book Modes):** Rotate `BevelPhone3D` (`rotateZ: -90deg`) while matching inner content counter-rotation (`90deg`) for true landscape reader shots, then smoothly animate `rotateZ: -90 -> 0` when morphing back to portrait editor mode.
-3. **Interactive Drag & Connected Node Pipeline:**
-   - Show a top dock of tool chips (`+ Upload`, `+ Compress`, `+ Summarize`, `+ Export`).
-   - Animate a realistic cursor dragging a node into place -> draw cubic bezier SVG wires via `strokeDashoffset` -> drag a PDF file chip onto the trigger node -> ripple completion ticks sequentially through each node.
-4. **Live Ink & Slider Micro-Interactions:** Draw live SVG paths (`strokeDasharray` / `strokeDashoffset`) for signatures/highlights and animate slider thumbs + live megabyte counters (`42.8 MB -> 4.1 MB`) synced with real UI screenshots.
+- **AI / Search Flows:** `StreamingPromptBar` (letter-by-letter prompt + send button click) -> `ThinkingShimmer` (rotating real scraped brand mark + gradient bar sweep) -> `StreamedResponseCard` (live word-streamed canvas).
+- **Workflow Pipelines:** Top tool chip dock -> cursor drags node -> `BezierWire` draws (`strokeDashoffset`) -> file drops -> sequential completion checkmarks.
+- **Physical Device Motion:** Rotate `BevelPhone3D` (`rotateZ: -90 -> 0`) smoothly when transitioning between landscape book/video modes and portrait views.

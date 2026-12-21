@@ -1,20 +1,18 @@
 # Cloud Video Editing Skill (`saas-motion-video`)
 
-A cross-agent skill for producing **Apple-style 60fps SaaS motion-graphics videos and Instagram Reels (`9:16` and `16:9`)** using **Remotion**, **real product screenshots**, **3D beveled device mockups**, **selective Apple 3D emojis**, **multi-stop atmospheric gradients**, **controlled optical shake/blur**, **studio-EQ'd Hindi & English voiceovers**, and **beat-drop synced sound design**.
+A cross-agent skill for producing **Apple-style and Framer-Motion 60fps SaaS motion-graphics videos & Instagram Reels (`9:16` and `16:9`)** using **Remotion**, **real web-scraped brand assets**, **3D beveled mockups**, **authentic interactive product UI flows**, **selective Apple 3D emojis**, **multi-stop gradients**, **free ElevenLabs-grade Hindi & English VO mastering**, and **beat-drop synced sound design**.
 
 Compatible with **Claude Code**, **OpenAI Codex**, **GitHub Copilot**, **Cursor**, **Antigravity**, and 50+ [Agent Skills](https://agentskills.io) hosts.
 
 ---
 
-## Why This Skill Exists
+## Key Capabilities
 
-Most agent-generated videos look generic—flat white/black backgrounds, robotic continuous narration, unaligned music, heavy blur, squished logos, and `"AI-Powered"` badges everywhere. `saas-motion-video` codifies senior motion-design & audio-mastering discipline into:
-
-1. **Strict Anti-AI-Slop Visual Rules:** Max 2 font families (`SF Pro Display` + optional `Creato Display`), 1–2 focused accent colors, refined multi-stop mesh gradients (or softly feathered obsidian key-lights in dark mode), zero `"AI"` buzzwords, zero unnecessary card boxes around headlines, and intact `1:1` / proportional logos.
-2. **Point-to-Point Script & Beat Pacing:** Tight Hindi, Hinglish, or English scripts with deliberate `0.35s–0.60s` pauses between scenes so sound effects and musical drops breathe.
-3. **Studio Audio & Beat-Drop Alignment:** Python + `ffmpeg` helper (`prepare_audio.py`) slices ElevenLabs voiceovers by silence, applies broadcast EQ/compression, detects RMS music drop timestamps, and drives smart volume ducking (`11%` under voice, `34–42%` in drops/gaps).
-4. **Reusable 60fps Remotion Primitives:** `OpticalCamera` (controlled damped shake, subtle blur, RGB chromatic split, fisheye punch), `StageGradients` (Light Mesh & Obsidian), `BevelPhone3D`, `BevelLaptop3D`, `KineticTypeLine`, `AppleEmoji3D`, `WorkflowNode`, and bundled UI/motion SFX.
-5. **Mandatory Visual QA:** Typechecks and inspects rendered keyframe stills across every scene before committing to full 60fps MP4 encoding.
+1. **Web Brand Scraping (`scrape_brand_assets.py`):** Automatically pulls official SVG/PNG logos, CSS theme colors, fonts, and OpenGraph product media from any target website before coding—never invents fake logos or random color themes.
+2. **Pre-Production Video Blueprinting:** Structures scene flow, brand color tokens, big/small typographic scale hierarchy, authentic UI demos, FX, and SFX before writing a single TSX component.
+3. **Domain-Authentic Interactive UI (`InteractiveUI.tsx`):** Supports live prompt typing -> brand Thinking shimmer -> word-streamed results (ideal for AI apps like Gemini/ChatGPT/Claude), drag-and-drop bezier node pipelines, sliders, and `Cmd+K` workflows instead of random static screenshots.
+4. **Framer-Smooth FX & Kinetic Typography (`TransitionFX.tsx`, `KineticTypography.tsx`, `OpticalCamera.tsx`):** Zoom whips, mask clip reveals, radial beat-drop iris wipes, subtle RGB glitch slices, glass beam sweeps, staggered word pops, big/small editorial lockups, and controlled impact shake/blur.
+5. **Zero-Cost Studio Voiceover & 27-SFX Pack:** Split/EQ ElevenLabs audio (`prepare_audio.py`) or synthesize free Hindi/Hinglish/English studio neural VO (`generate_free_vo.py`), synced to RMS music drops and `27` bundled UI/whoosh/swoosh/glitch/impact SFX files.
 
 ---
 
@@ -36,14 +34,6 @@ Copy `skills/saas-motion-video/` into `.agents/skills/saas-motion-video/` (works
 
 ---
 
-## Quick Usage
-
-Give your agent your screenshots/logo, optional ElevenLabs audio + background music (or ask it to write the ElevenLabs script first), and prompt:
-
-> *"Use `saas-motion-video` to create a 45-second `9:16` Hindi Reels ad for my app using the screenshots in `./screens`, promoting Android and Windows with an energetic beat and smooth Apple-style motion graphics."*
-
----
-
 ## Repository Layout
 
 ```text
@@ -54,9 +44,9 @@ Cloud-Video-Editing-Skill/
 ├── AGENTS.md                 # Shared agent instructions
 ├── CLAUDE.md                 # Entry pointer for Claude Code
 └── skills/saas-motion-video/
-    ├── SKILL.md              # Canonical 6-stage video workflow
-    ├── references/           # Script, visual design, motion physics & audio guides
-    ├── scripts/              # prepare_audio.py, fetch_apple_emojis.py, scaffold_video.py
-    ├── templates/            # Reusable 60fps Remotion TSX primitives
-    └── assets/sfx/           # 15 curated UI & motion SFX files
+    ├── SKILL.md              # Canonical 7-stage video workflow
+    ├── references/           # brand-research, script-playbook, design-system, motion-physics, audio-mastering
+    ├── scripts/              # scrape_brand_assets.py, generate_free_vo.py, prepare_audio.py, fetch_apple_emojis.py, scaffold_video.py
+    ├── templates/            # 8 60fps Remotion TSX primitives (OpticalCamera, StageGradients, DeviceMockups3D, MotionPrimitives, TransitionFX, KineticTypography, InteractiveUI, Sfx)
+    └── assets/sfx/           # 27 curated UI, whoosh, swoosh, whip, glitch, swell & impact SFX files
 ```
