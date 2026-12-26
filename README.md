@@ -128,3 +128,10 @@ saas-motion-video-skill/
     ├── templates/
     └── assets/sfx/
 ```
+
+<!-- GREENPULSE:START -->
+### Project Pulse  
+Use `as const` for static asset maps (voice model IDs, mockup URLs, etc.) and export them from a single `constants.ts`. This provides exhaustive type checking, eliminates magic strings, and enables IDE autocomplete across Remotion components, boosting maintainability and runtime reliability.  
+
+*2026-12-26*
+<!-- GREENPULSE:END -->
